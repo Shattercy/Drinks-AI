@@ -1,0 +1,12 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import rawDrinks from "@/data/drinks.json";
+import type { Drink } from "@/types/drink";
+
+const drinks = rawDrinks as Drink[];
+export default async function DrinkDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params; const drink = drinks.find((item) => item.id === id); if (!drink) notFound();
+  const similar = drinks.filter((item) => item.category === drink.category && item.id !== drink.id).slice(0, 3);
+  return <main className="min-h-screen bg-[#fffaf0]"><section className="mx-auto max-w-4xl px-5 py-10"><Link href="/" className="text-sm font-semibold text-teal-700">← 返回首页</Link><div className="mt-6 rounded-[2rem] bg-white p-6 shadow-sm sm:p-10"><p className="font-bold text-amber-700">{drink.category} · {drink.subcategory}</p><h1 className="mt-2 text-3xl font-black text-teal-800">{drink.name}</h1><p className="mt-2 text-stone-600">{drink.brand} · {drink.country}{drink.region ? ` · ${drink.region}` : ""}</p><div className="mt-6 grid grid-cols-2 gap-3 text-sm"><Info label="参考价格" value={`¥${drink.price_min}–${drink.price_max}`} /><Info label="适合人群" value={drink.user_level.join(" / ")} /><Info label="适用场景" value={drink.suitable_scenes.join("、")} /><Info label="配餐建议" value={drink.food_pairing.join("、")} /></div><h2 className="mt-7 font-bold">风味特征</h2><div className="mt-3 flex flex-wrap gap-2">{drink.taste_profile.flavor_tags.map((tag) => <span className="rounded-full bg-amber-50 px-3 py-1 text-sm text-amber-700" key={tag}>{tag}</span>)}</div><p className="mt-6 text-sm text-stone-600">AI 提示：这款酒的价值指数为 {drink.value_score}，宝藏指数由稀有度 {drink.rarity_score} 与惊喜度 {drink.surprise_score} 共同参考。</p></div>{similar.length > 0 && <section className="mt-8"><h2 className="text-2xl font-black">同品类更多选择</h2><div className="mt-4 grid gap-3 sm:grid-cols-3">{similar.map((item) => <Link href={`/wine/${item.id}`} className="rounded-2xl bg-white p-4 shadow-sm" key={item.id}><p className="text-sm text-amber-700">{item.subcategory}</p><h3 className="mt-1 font-black text-teal-800">{item.name}</h3><p className="mt-1 text-sm text-stone-500">¥{item.price_min}–{item.price_max}</p></Link>)}</div></section>}</section></main>;
+}
+function Info({ label, value }: { label: string; value: string }) { return <div className="rounded-2xl bg-stone-50 p-3"><p className="text-xs text-stone-500">{label}</p><p className="mt-1 font-semibold">{value}</p></div>; }

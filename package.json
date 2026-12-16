@@ -1,12 +1,22 @@
 {
   "name": "ai-wine-selection-assistant",
-  "version": "0.1.0",
+  "version": "4.5.2",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-isolation=none scripts/recommendation.test.cjs scripts/ecosystem.test.cjs scripts/nlp-recommendation.test.cjs scripts/v43.test.cjs scripts/v431.test.cjs scripts/v44.test.cjs scripts/v441.test.cjs scripts/v451.test.cjs",
+    "test:v451": "node --test --test-isolation=none scripts/v451.test.cjs",
+    "check:reviews": "node scripts/review-whitelist.cjs",
+    "test:reviews": "node --test --test-isolation=none scripts/review-db.test.cjs",
+    "test:deepseek:live": "node scripts/deepseek-live.cjs",
+    "test:report": "node scripts/recommendation-report.cjs",
+    "data:check": "node scripts/validate-enrichment.cjs",
+    "test:data": "node --test --test-isolation=none scripts/enrichment.test.cjs",
+    "data:build": "node scripts/build-drink-library.cjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
@@ -19,10 +29,13 @@
     "tailwind-merge": "^2.6.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
     "@types/node": "^22.13.4",
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
     "autoprefixer": "^10.4.20",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.5.24",
     "postcss": "^8.5.2",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.3"

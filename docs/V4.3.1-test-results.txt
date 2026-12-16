@@ -1,0 +1,1813 @@
+选酒指南AI V4.3.1　2026-12-13　本地验收记录
+工作目录为 ai-demo-ai-mvp-demo-frontend。仅列项目检查结果及合成测试问题，不含凭据、浏览器历史或用户个人记忆。
+所有价格是现有酒库参考价，非电商实时报价。开发工具在生产模式返回 404 是既有约束。
+
+
+======== npm.cmd test  / exit 0 ========
+> ai-wine-selection-assistant@0.1.0 test
+> node --test --test-isolation=none scripts/recommendation.test.cjs scripts/ecosystem.test.cjs scripts/nlp-recommendation.test.cjs scripts/v43.test.cjs scripts/v431.test.cjs
+
+CASE 1 {"category":["啤酒"],"taste":[],"avoid":[],"price":"step_up","basis":"per_item","results":[["hitachino-white","常陆野猫头鹰白啤","啤酒","witbier",25,40,["清爽","麦香","果香","柑橘","芫荽"],40],["dupont-saison","杜邦赛松","啤酒","saison",25,40,["果香","酵母","香料"],40],["schlenkerla-urbock","施伦克拉烟熏博克","啤酒","smoked_beer",28,45,["烟熏","木桶","浓郁"],45]]}
+CASE 2 {"category":["威士忌"],"taste":[],"avoid":[],"price":"most_expensive","basis":"per_item","results":[["glenlivet-21","格兰威特21年","威士忌","single_malt_sherry",1600,2200,["木桶","香草","复杂","果干","甜润","巧克力"],2200],["yamazaki-12","山崎12年","威士忌","japanese_malt",1400,2000,["木桶","香草","复杂","果香"],2000],["hakushu-12","白州12年","威士忌","japanese_malt",1300,1900,["烟熏","木桶","香草","复杂","果香"],1900]]}
+CASE 3 {"category":["威士忌"],"taste":[],"avoid":[],"price":"premium","limit":9999,"basis":"per_item","results":[["glenlivet-21","格兰威特21年","威士忌","single_malt_sherry",1600,2200,["木桶","香草","复杂","果干","甜润","巧克力"],2200],["yamazaki-12","山崎12年","威士忌","japanese_malt",1400,2000,["木桶","香草","复杂","果香"],2000],["hakushu-12","白州12年","威士忌","japanese_malt",1300,1900,["烟熏","木桶","香草","复杂","果香"],1900]]}
+CASE 4 {"exclude":["白酒"],"taste":["花香"],"avoid":[],"price":"neutral","basis":"per_item","results":[["bacardi-superior","百加得高级白朗姆酒","洋酒","rum",85,95,["杏子","花香","热带水果"],95],["bombay-sapphire","孟买蓝宝石金酒","洋酒","gin",125,150,["柠檬","花香","甘草","茴香"],150],["myers-dark","美雅士黑朗姆酒","洋酒","rum",90,125,["糖蜜","蜂蜜","花香"],125]]}
+CASE 5 {"category":["威士忌"],"taste":[],"avoid":["烟熏"],"price":"high_end","basis":"per_item","results":[["glenlivet-21","格兰威特21年","威士忌","single_malt_sherry",1600,2200,["木桶","香草","复杂","果干","甜润","巧克力"],2200],["yamazaki-12","山崎12年","威士忌","japanese_malt",1400,2000,["木桶","香草","复杂","果香"],2000],["glenfiddich-21","格兰菲迪21年","威士忌","single_malt_fruity",1300,1800,["木桶","香草","复杂","果香"],1800]]}
+CASE 6 {"category":["啤酒"],"style":["小麦"],"taste":[],"avoid":[],"price":"balanced","basis":"per_item","results":[["jinga-white","京A阿白小麦","啤酒","witbier",18,28,["清爽","麦香","果香","柑橘","芫荽"],28],["weihen-wheat","维森酵母小麦","啤酒","hefeweizen",16,26,["清爽","麦香","果香","香蕉","丁香"],26],["weihen-dark-wheat","维森深色小麦","啤酒","hefeweizen",18,28,["清爽","麦香","果香","香蕉","丁香"],28]]}
+CASE 7 {"category":["洋酒"],"style":["gin"],"exclude":["威士忌"],"taste":[],"avoid":[],"price":"neutral","basis":"per_item","results":[["bombay-sapphire","孟买蓝宝石金酒","洋酒","gin",125,150,["柠檬","花香","甘草","茴香"],150],["tanqueray-london-dry","添加利伦敦干金酒","洋酒","gin",110,125,["杜松","芫荽籽","草本"],125],["hendricks-orbium","亨利爵士Orbium金酒","洋酒","gin",350,480,["杜松","草本","柑橘"],480]]}
+CASE 8 {"taste":[],"avoid":[],"price":"neutral","limit":300,"basis":"total","results":[["absolut-original","绝对伏特加原味","洋酒","vodka",90,150,["清净","烈感"],300],["fenjiu-bofen","汾酒黄盖玻汾53度","白酒","qingxiang",45,65,["清香型","粮香","烈感"],130],["dupont-bons","杜邦美好祝愿","啤酒","belgian_ale",45,75,["果香","酵母","香料"],150]]}
+CASE 9 {"taste":[],"avoid":[],"price":"economical","limit":230,"target":200,"basis":"per_item","results":[["stoli-gold","斯托利金牌伏特加","洋酒","vodka",185,185,["茴香","香草","奶油"],185],["fenjiu-laobai10","老白汾10","白酒","qingxiang",130,190,["清香型","粮香","烈感"],190],["jameson-original","尊美醇原味","威士忌","irish_blend",120,190,["木桶","香草","复杂"],190]]}
+CASE 10 {"taste":[],"avoid":[],"price":"balanced","basis":"per_item","results":[["whisky-glendronach-12","格兰多纳12年","威士忌","single_malt_sherry",420,500,["木桶","香草","复杂","果干","甜润","巧克力"],500]]}
+✔ V4.2 keeps old records, notes and ratings separate from historical test feedback (3.8612ms)
+✔ V4.2 item switch, master switch, and unconditional dislikes (4.7545ms)
+✔ V4.2 specific base spirits match only compatible recipes and cover all classics (2.1715ms)
+✔ V4.3 retains all 183 legacy IDs and never links to platform homepages (0.8299ms)
+✔ TEST A: favorite beers -> constrained recommendations -> reviewed purchase choices (2.9023ms)
+✔ 13 classic recipes have complete amounts, steps and source references (0.1744ms)
+✔ TEST B: gin lime tonic yields a feasible gin and tonic, linked gin sets base (0.2346ms)
+✔ ABV is withheld for incomplete measurements; exact known composition computes correctly (0.1298ms)
+✔ TEST C: persisted whisky history excludes previously tried products after reload (9.6761ms)
+✔ memory proposals are drafts; disliked sweetness and high bitterness restrict recommendations (2.2325ms)
+✔ same journey session joins purchase/recipe/memory events; clicks do not imply orders (0.8955ms)
+✔ malformed storage, SSR and quota failures do not crash (0.3148ms)
+✔ assistant consent removes all memory; authorized context is bounded and excludes private notes (7.4081ms)
+✔ model output cannot invent IDs, cross category, prices or purchase links (1.4686ms)
+✔ DeepSeek missing key makes no request; mocked provider uses official schema and rejects invalid output (19.1852ms)
+✔ assistant bounds short history and carries IPA, budget and bitterness into follow-up (3.5658ms)
+✔ assistant shortlist respects wheat, budget, sweetness and existing V4 roles (2.4206ms)
+✔ assistant can use a second recommendation as the reference for a cheaper same-style choice (2.6089ms)
+✔ assistant refuses unlisted products on purchase requests and verifies recipe IDs (2.0989ms)
+✔ assistant uses explicit smoke and low-sweet preferences after memory reload only with consent (3.4429ms)
+✔ V4.2 assistant keeps general discussion free of product, budget and saved history prompts (5.9482ms)
+✔ V4.2 assistant selects verified comparison facts and follows a previous result by position (1.8116ms)
+✔ V4.2 assistant merges selection turns and bounds recent answers without inheriting knowledge topics (4.3331ms)
+✔ V4.2 assistant distinguishes feasible recipes from incompatible ingredients and names no substitute (1.1891ms)
+✔ V4.2 assistant offers one direction question for a vague request and never treats unknown budget as zero (1.3824ms)
+✔ 专项 1 我想喝贵的啤酒 (1.5773ms)
+✔ 专项 2 想喝便宜点的啤酒 (1.1093ms)
+✔ 专项 3 平时喜欢1664，有没有更值得尝试的小麦啤酒 (1.4642ms)
+✔ 专项 4 想找一款适合烧烤的IPA (0.4856ms)
+✔ 专项 5 周末和朋友喝啤酒，人均50 (1.7769ms)
+✔ 专项 6 上限300，除了白酒都行，睡前小酌吃夜宵 (2.2121ms)
+✔ 专项 7 预算9999，要贵的威士忌 (0.7181ms)
+✔ 专项 8 想买一款800元左右适合送礼的酒 (0.7508ms)
+✔ 专项 9 300元以内，不太大众的威士忌 (0.4532ms)
+✔ 专项 10 不要太甜，偏果香，酒精感不要太重 (1.7252ms)
+✔ 专项 11 预算上限300 (2.0161ms)
+✔ 专项 12 只要威士忌，预算500 → 300 (1.395ms)
+✔ 专项 13 只要威士忌 → 不要威士忌了，改成金酒 (0.8114ms)
+✔ 专项 14 预算从500改成300 (2.0108ms)
+✔ 专项 15 我不喜欢白酒 (2.9092ms)
+✔ 专项 16 我只想看国产啤酒 (1.1568ms)
+✔ 专项 17 想买一瓶调酒用的金酒，预算200 (0.812ms)
+✔ 专项 18 我家有金酒、汤力水和青柠，能做什么 (0.3625ms)
+✔ 专项 19 我有啤酒和柠檬，能调什么 (0.2896ms)
+✔ 专项 20 只要IPA，预算50以内 (0.4613ms)
+✔ 专项 21 预算300以内，买两瓶威士忌 (0.5631ms)
+✔ 专项 22 每瓶200，买两瓶 (1.697ms)
+✔ 专项 23 总共300，买6瓶啤酒 (1.2352ms)
+✔ 专项 24 贵一点，但不要超过300 (1.8949ms)
+✔ 专项 25 性价比优先，不用花完 (1.8857ms)
+✔ 专项 26 晚上一个人看电影，想喝低度数的 (1.0237ms)
+✔ 专项 27 不喜欢烟熏味 (2.8602ms)
+✔ 专项 28 不要太大众的品牌，100以内 (0.9141ms)
+✔ 专项 29 预算500 → 我说错了，改成400 (1.2401ms)
+✔ 专项 30 我想喝酒，推荐一下 (0.1921ms)
+✔ 专项 31 我不喜欢白酒。 → 上限300。 → 除了白酒都行，我想睡前小酌吃夜宵。 (1.5496ms)
+✔ 专项 32 我想找威士忌。 → 要贵一点的。 → 预算9999。 (0.8795ms)
+✔ 专项 33 我平时喝1664。 → 想找小麦啤酒。 → 不要太甜。 (1.1648ms)
+✔ 专项 34 预算500。 → 想找威士忌。 → 改成300以内。 (0.9321ms)
+✔ 常见金额和规格分别解析 (1.7809ms)
+✔ NLP 1 我要请领导，给我整一个有排面性价比高的酒。 (2.0128ms)
+✔ NLP 2 明天朋友来家里，帮我挑几款好喝又不贵的酒。 (1.6242ms)
+✔ NLP 3 给老丈人带点酒，别太寒酸，也别买得太贵。 (1.7634ms)
+✔ NLP 4 公司聚餐准备点酒，最好种类多一些，价格也合适。 (1.5732ms)
+✔ NLP 5 我想买点日常喝的好酒，品质好一点但不要太贵。 (1.2901ms)
+✔ NLP 6 最近想尝点没喝过的酒，最好有特色。 (1.5866ms)
+✔ NLP 7 我平时喝青岛和雪花，想换点品质更好的啤酒。 (0.9087ms)
+✔ NLP 8 朋友喜欢威士忌，我不太懂，帮我挑一款拿得出手的。 (0.5652ms)
+✔ NLP 9 家里想准备一些调酒的酒，帮我选几种实用的。 (0.6973ms)
+✔ NLP 10 烧烤聚会想买点酒，啤酒和其他酒都可以。 (1.7481ms)
+✔ NLP 11 过年回家带点酒，长辈喝得惯，价格别太离谱。 (0.8467ms)
+✔ NLP 12 想买一款有品质的酒送朋友，最好不要太大众。 (0.7805ms)
+✔ NLP 13 我想买几瓶不同类型的酒，预算控制在500左右。 (2.4844ms)
+✔ NLP 14 我不太懂酒，想买点适合吃火锅的酒。 (1.339ms)
+✔ NLP 15 晚上想一个人喝点酒，最好口感好一点，不要太烈。 (1.5093ms)
+✔ open categories are not narrowed by saved or inferred favorites (0.9623ms)
+✔ an explicit whisky request remains strict with unknown budget and an empty pool reports why (0.7216ms)
+✔ 没有标点的换品类与改金额分别生效 (0.7324ms)
+✔ 不喜欢烟熏味的威士忌只排除风味，包含官方标注烟熏的调和款 (0.788ms)
+✔ 不要太甜偏果香与酒精度低是不同的偏好 (0.739ms)
+✔ 手选条件在追问时保留，也允许明确清空或修正预算 (0.9161ms)
+✔ 目标价远超指定品类时不拿廉价款补位 (0.5916ms)
+✔ 送长辈又要适中价位时，在适合送礼的候选中比较价格 (1.566ms)
+✔ curated library validates, >150 products, all 21 beer styles, >50 relation groups (1.7175ms)
+✔ CASE A / B: budget and formal gates cannot be bypassed by taste (2.0032ms)
+✔ CASE C total budget respects exact headcount (1.1321ms)
+✔ CASE D explicit value permission permits cheaper bottles (1.2357ms)
+✔ 1664/Hoegaarden aliases infer a real temporary profile (7.1341ms)
+✔ only whisky applies to every role and alternative (0.3871ms)
+✔ only IPA is a style gate, not substring matching (0.2814ms)
+✔ substyle alone constrains manual playground input (0.2695ms)
+✔ negations and explicit latest request beat prior history (1.7596ms)
+✔ natural language examples parse without converting 1664 to a budget (0.7506ms)
+✔ manual correction takes precedence; blank fields ask only essential questions (0.6705ms)
+✔ invalid and insufficient budgets return empty, never fallback outside constraints (0.967ms)
+✔ gem must meet gates and cannot be a forced third result (0.3774ms)
+✔ disliked drink and brand excluded from every role (1.1829ms)
+✔ recognized products are not mislabeled as new hidden gems (45.9993ms)
+✔ all legacy and V4 cases obey budget, unique slots, finite debug, alternatives (51.5385ms)
+✔ browser-only session helpers tolerate SSR and corrupt/quota-restricted storage (3.2699ms)
+✔ brand constraints, negatives and cleared overrides remain explicit (1.5002ms)
+✔ discovery makes a genuine ranking change, while keeping the same hard constraints (1.6131ms)
+✔ explicit switch from familiar beer to whisky does not import incompatible beer tastes (1.4748ms)
+✔ V4.3 自然语言 1 我想喝贵一点的啤酒。 (1.9843ms)
+✔ V4.3 自然语言 2 我要最贵的威士忌。 (1.2314ms)
+✔ V4.3 自然语言 3 预算9999，要贵的威士忌。 (0.9409ms)
+✔ V4.3 自然语言 4 我喜欢花香味，除了白酒都可以。 (1.8612ms)
+✔ V4.3 自然语言 5 不喜欢烟熏味，想找一款高级一点的威士忌。 (0.8517ms)
+✔ V4.3 自然语言 6 我平时喝1664，想找品质更好的小麦啤酒。 (0.8891ms)
+✔ V4.3 自然语言 7 不要威士忌了，改成金酒。 (1.3022ms)
+✔ V4.3 自然语言 8 上限300，买两瓶。 (1.3182ms)
+✔ V4.3 自然语言 9 每瓶200左右，不用太贵。 (0.7652ms)
+✔ V4.3 自然语言 10 想买一款不太大众、有品质的送礼酒。 (0.8865ms)
+✔ V4.3 上限、目标、性价比和价格分位独立 (5.2009ms)
+✔ V4.3 否定硬过滤覆盖主结果和替代项，零候选不得放宽 (10.0725ms)
+✔ V4.3 逐轮重算金额、价格偏好、风味、品类、排除及数量 (7.6315ms)
+✔ V4.3 436 个搜索链接准确回传原酒名，无首页、伪造商品或交易 (4.6092ms)
+✔ V4.3 旧酒库本地记忆、配方与未知酒精度 (1.3945ms)
+✔ V4.3 Mock 仅瞬时错误重试一次，不重复请求成功结果或认证错误 (1444.4156ms)
+✔ V4.3 AI 最贵排序不可逆转，未验证的口头顺序不能盖过卡片 (0.8123ms)
+✔ V4.3.1 关闭记忆后，首页参数、直接找酒、Playground 和酒友使用相同顺序与角色 (69.8191ms)
+✔ V4.3.1 同品类分位按参考上限独立核算，最贵严格降序，贵一点避开极端 (9.79ms)
+✔ V4.3.1 喜欢花香不删候选，必须有才硬筛，甜度与烟熏排除不可放宽 (8.9794ms)
+✔ V4.3.1 数量、总上限、单瓶上限和目标单价可独立更新 (4.5247ms)
+✔ V4.3.1 全库整箱折算复核，保留原规格、单位与来源 (1.0289ms)
+✔ V4.3.1 酒友模板包含本轮已选 ID，模型返回空数组仍拒绝，不伪造实时结果 (3.2092ms)
+ℹ tests 126
+ℹ suites 0
+ℹ pass 126
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2320.2397
+
+======== npm.cmd run check:reviews  / exit 0 ========
+> ai-wine-selection-assistant@0.1.0 check:reviews
+> node scripts/review-whitelist.cjs
+
+{ catalog: 218, whitelist: 218, missing: [], extra: [], proposed: '' }
+
+======== npm.cmd run test:reviews  / PGlite offline / exit 0 ========
+> ai-wine-selection-assistant@0.1.0 test:reviews
+> node --test --test-isolation=none scripts/review-db.test.cjs
+
+✔ V4.3.1 评价白名单双向一致，漏项生成待审核增量，不自动删除旧 ID (2.4963ms)
+PASS 218 IDs / guest / non-adult / 2 authors / review moderation / photo RLS / 4→5→4 / report / quota
+✔ V4.3 PostgreSQL 评价、身份、举报和图片隔离 (1262.5732ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1295.6781
+
+======== npm.cmd run typecheck  / exit 0 ========
+> ai-wine-selection-assistant@0.1.0 typecheck
+> tsc --noEmit
+
+======== npm.cmd run lint  / exit 0 ========
+> ai-wine-selection-assistant@0.1.0 lint
+> next lint
+
+`next lint` is deprecated and will be removed in Next.js 16.
+For new projects, use create-next-app to choose your preferred linter.
+For existing projects, migrate to the ESLint CLI:
+npx @next/codemod@canary next-lint-to-eslint-cli .
+
+
+./app/ai/page.tsx
+15:10  Warning: 'LegacyAiPage' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/page.tsx
+12:10  Warning: 'LegacyHomePage' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/profile/page.tsx
+7:10  Warning: 'LegacyProfilePage' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./lib/ai.ts
+6:50  Warning: '_input' is defined but never used.  @typescript-eslint/no-unused-vars
+6:79  Warning: '_candidates' is defined but never used.  @typescript-eslint/no-unused-vars
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+
+======== npm.cmd run build  / 受限环境 / exit 1 ========
+> ai-wine-selection-assistant@0.1.0 build
+> next build
+
+   ▲ Next.js 15.5.24
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+
+> Build error occurred
+[Error: spawn EPERM] { errno: -4048, code: 'EPERM', syscall: 'spawn' }
+
+======== npm.cmd run build  / 原目录普通 PowerShell / exit 0 ========
+> ai-wine-selection-assistant@0.1.0 build
+> next build
+
+   ▲ Next.js 15.5.24
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 2.4s
+   Linting and checking validity of types ...
+
+./app/ai/page.tsx
+15:10  Warning: 'LegacyAiPage' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/page.tsx
+12:10  Warning: 'LegacyHomePage' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./app/profile/page.tsx
+7:10  Warning: 'LegacyProfilePage' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./lib/ai.ts
+6:50  Warning: '_input' is defined but never used.  @typescript-eslint/no-unused-vars
+6:79  Warning: '_candidates' is defined but never used.  @typescript-eslint/no-unused-vars
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+   Collecting page data ...
+   Generating static pages (0/13) ...
+   Generating static pages (3/13) 
+   Generating static pages (6/13) 
+   Generating static pages (9/13) 
+ ✓ Generating static pages (13/13)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                     2.6 kB         146 kB
+├ ○ /_not-found                            994 B         104 kB
+├ ○ /ai                                  10.1 kB         171 kB
+├ ƒ /api/assistant/chat                    130 B         103 kB
+├ ƒ /api/recommend                         130 B         103 kB
+├ ○ /assistant                           4.14 kB         170 kB
+├ ○ /catalog                               168 B         144 kB
+├ ○ /dev/nlp-playground                  11.7 kB         167 kB
+├ ○ /dev/recommendation                  5.52 kB         157 kB
+├ ○ /dev/user-testing                     3.9 kB         134 kB
+├ ○ /mixology                            5.56 kB         143 kB
+├ ○ /profile                             4.41 kB         165 kB
+└ ƒ /wine/[id]                           72.4 kB         212 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/493-6570002f12f3ee90.js       46.4 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+  └ other shared chunks (total)          1.99 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+======== 开发模式 localhost:3000 / HTTP GET 复测 ========
+/ 200
+/ai 200
+/assistant 200
+/dev/nlp-playground 200
+/wine/beer-harbin-chunshuang 200
+/dev/recommendation 200
+/dev/user-testing 200
+/mixology 200
+/profile 200
+
+======== 修改前对照 / 原始 ID 顺序 ========
+我想喝贵一点的啤酒 {"raw":"hitachino-white dupont-saison schlenkerla-urbock","home":"hitachino-white dupont-saison schlenkerla-urbock","case":"hitachino-white dupont-saison schlenkerla-urbock","assistant":"hitachino-white dupont-saison schlenkerla-urbock"}
+我想喝贵一点的啤酒。 {"raw":"hitachino-white dupont-saison schlenkerla-urbock","home":"hitachino-white dupont-saison schlenkerla-urbock","case":"hitachino-white dupont-saison schlenkerla-urbock","assistant":"hitachino-white dupont-saison schlenkerla-urbock"}
+我要最贵的威士忌 {"raw":"glenlivet-21 yamazaki-12 hakushu-12","home":"glenlivet-21 yamazaki-12 hakushu-12","case":"glenlivet-21 yamazaki-12 hakushu-12","assistant":"glenlivet-21 yamazaki-12 hakushu-12"}
+预算9999，要贵的威士忌 {"raw":"walker-blue glendronach-18","home":"walker-blue glendronach-18","case":"walker-blue glendronach-18","assistant":"walker-blue glendronach-18"}
+{"category":"威士忌","initial":43,"after_constraints":43,"after_price":6,"qualified":6,"selected":2,"rejected":[],"price_window":{"min":1550,"max":2200}}
+[["格兰菲迪21年",1800,75,55,80,58],["格兰威特21年",2200,74,57,84,58],["尊尼获加蓝牌",1700,73,45,80,58],["格兰多纳18年",1550,82,72,92,58],["山崎12年",2000,65,59,82,58],["白州12年",1900,68,60,84,58]]
+我喜欢花香味，除了白酒都可以。 {"raw":"bacardi-superior bombay-sapphire","home":"bacardi-superior bombay-sapphire","case":"bacardi-superior bombay-sapphire","assistant":"bacardi-superior bombay-sapphire"}
+我想找花香明显的威士忌。 {"raw":"","home":"","case":"","assistant":""}
+我只要花香味的酒。 {"raw":"bacardi-superior bombay-sapphire","home":"bacardi-superior bombay-sapphire","case":"bacardi-superior bombay-sapphire","assistant":"bacardi-superior bombay-sapphire"}
+我喜欢果香，但不要太甜。 {"raw":"beer-hoegaarden whisky-glendronach-12 hendricks-orbium","home":"beer-hoegaarden whisky-glendronach-12 hendricks-orbium","case":"beer-hoegaarden whisky-glendronach-12 hendricks-orbium","assistant":"beer-hoegaarden whisky-glendronach-12 hendricks-orbium"}
+不喜欢烟熏味，其他都可以。 {"raw":"beer-harbin-chunshuang fenjiu-bofen aberlour-abunadh","home":"beer-harbin-chunshuang fenjiu-bofen aberlour-abunadh","case":"beer-harbin-chunshuang fenjiu-bofen aberlour-abunadh","assistant":"beer-harbin-chunshuang fenjiu-bofen aberlour-abunadh"}
+上限300，买两瓶。 {"raw":"beer-harbin-chunshuang fenjiu-bofen bacardi-superior","home":"beer-harbin-chunshuang fenjiu-bofen bacardi-superior","case":"beer-harbin-chunshuang fenjiu-bofen bacardi-superior","assistant":"beer-harbin-chunshuang fenjiu-bofen bacardi-superior"}
+
+======== 修改后对照 / 无授权记忆，四路径 ID 顺序 ========
+我想喝贵一点的啤酒 {"raw":"hitachino-white dupont-saison schlenkerla-urbock","home":"hitachino-white dupont-saison schlenkerla-urbock","case":"hitachino-white dupont-saison schlenkerla-urbock","assistant":"hitachino-white dupont-saison schlenkerla-urbock"}
+我想喝贵一点的啤酒。 {"raw":"hitachino-white dupont-saison schlenkerla-urbock","home":"hitachino-white dupont-saison schlenkerla-urbock","case":"hitachino-white dupont-saison schlenkerla-urbock","assistant":"hitachino-white dupont-saison schlenkerla-urbock"}
+我要最贵的威士忌 {"raw":"glenlivet-21 yamazaki-12 hakushu-12","home":"glenlivet-21 yamazaki-12 hakushu-12","case":"glenlivet-21 yamazaki-12 hakushu-12","assistant":"glenlivet-21 yamazaki-12 hakushu-12"}
+预算9999，要贵的威士忌 {"raw":"glenlivet-21 yamazaki-12 hakushu-12","home":"glenlivet-21 yamazaki-12 hakushu-12","case":"glenlivet-21 yamazaki-12 hakushu-12","assistant":"glenlivet-21 yamazaki-12 hakushu-12"}
+{"category":"威士忌","initial":43,"after_constraints":43,"after_price":6,"qualified":6,"selected":3,"rejected":[],"price_sample":43,"price_window":{"min":1550,"max":2200}}
+[["格兰菲迪21年",1800,75,55,80,58],["格兰威特21年",2200,74,57,84,58],["尊尼获加蓝牌",1700,73,45,80,58],["格兰多纳18年",1550,82,72,92,58],["山崎12年",2000,65,59,82,58],["白州12年",1900,68,60,84,58]]
+我喜欢花香味，除了白酒都可以。 {"raw":"bacardi-superior bombay-sapphire myers-dark","home":"bacardi-superior bombay-sapphire myers-dark","case":"bacardi-superior bombay-sapphire myers-dark","assistant":"bacardi-superior bombay-sapphire myers-dark"}
+我想找花香明显的威士忌。 {"raw":"ballantines-finest whisky-glendronach-12","home":"ballantines-finest whisky-glendronach-12","case":"ballantines-finest whisky-glendronach-12","assistant":"ballantines-finest whisky-glendronach-12"}
+我只要花香味的酒。 {"raw":"bacardi-superior bombay-sapphire myers-dark","home":"bacardi-superior bombay-sapphire myers-dark","case":"bacardi-superior bombay-sapphire myers-dark","assistant":"bacardi-superior bombay-sapphire myers-dark"}
+我喜欢果香，但不要太甜。 {"raw":"beer-hoegaarden whisky-glendronach-12 hendricks-orbium","home":"beer-hoegaarden whisky-glendronach-12 hendricks-orbium","case":"beer-hoegaarden whisky-glendronach-12 hendricks-orbium","assistant":"beer-hoegaarden whisky-glendronach-12 hendricks-orbium"}
+不喜欢烟熏味，其他都可以。 {"raw":"beer-harbin-chunshuang fenjiu-bofen aberlour-abunadh","home":"beer-harbin-chunshuang fenjiu-bofen aberlour-abunadh","case":"beer-harbin-chunshuang fenjiu-bofen aberlour-abunadh","assistant":"beer-harbin-chunshuang fenjiu-bofen aberlour-abunadh"}
+上限300，买两瓶。 {"raw":"absolut-original fenjiu-bofen dupont-bons","home":"absolut-original fenjiu-bofen dupont-bons","case":"absolut-original fenjiu-bofen dupont-bons","assistant":"absolut-original fenjiu-bofen dupont-bons"}
+
+======== Playground 全集 / allCases.map(runDiscoveryCase) ========
+PASS 我想喝贵的啤酒  布鲁克林Black Ops桶陈世涛 / 内华达山脉桶陈独角鲸 / 内华达山脉龙舌兰桶Otra Vez
+PASS 想喝便宜点的啤酒  哈尔滨醇爽啤酒 / 崂山清爽啤酒 / 维森深色小麦
+PASS 平时喜欢1664，有没有更值得尝试的小麦啤酒  常陆野猫头鹰白啤 / 京A阿白小麦 / 维森酵母小麦
+PASS 想找一款适合烧烤的IPA  鹅岛IPA / 京A飞拳IPA / 迷失海岸Indica IPA
+PASS 周末和朋友喝啤酒，人均50  哈尔滨醇爽啤酒 / 崂山清爽啤酒 / 杜邦赛松
+PASS 上限300，除了白酒都行，睡前小酌吃夜宵  哈尔滨醇爽啤酒 / 尊尼获加黑牌12年 / 布勒伊酒堡卡巴度斯苹果白兰地
+PASS 预算9999，要贵的威士忌  格兰威特21年 / 山崎12年 / 白州12年
+PASS 想买一款800元左右适合送礼的酒  格兰菲迪18年 / 奔富Bin 389赤霞珠设拉子 / 云雾之湾Te Koko
+PASS 300元以内，不太大众的威士忌  布莱特95黑麦威士忌
+PASS 不要太甜，偏果香，酒精感不要太重  福佳白啤 / 云雾之湾长相思 / 杜邦赛松
+PASS 预算上限300  哈尔滨醇爽啤酒 / 汾酒黄盖玻汾53度 / 布莱特95黑麦威士忌
+PASS 只要威士忌，预算500 → 300  百龄坛特醇 / 尊尼获加黑牌12年 / 布莱特95黑麦威士忌
+PASS 只要威士忌 → 不要威士忌了，改成金酒  孟买蓝宝石金酒 / 添加利伦敦干金酒 / 亨利爵士Orbium金酒
+PASS 预算从500改成300  哈尔滨醇爽啤酒 / 汾酒黄盖玻汾53度 / 布莱特95黑麦威士忌
+PASS 我不喜欢白酒  哈尔滨醇爽啤酒 / 格兰多纳12年 / 亨利爵士Orbium金酒
+PASS 我只想看国产啤酒  哈尔滨醇爽啤酒 / 崂山清爽啤酒 / 京A空气大爆表双倍IPA
+PASS 想买一瓶调酒用的金酒，预算200  孟买蓝宝石金酒 / 添加利伦敦干金酒
+PASS 我家有金酒、汤力水和青柠，能做什么  
+PASS 我有啤酒和柠檬，能调什么  
+PASS 只要IPA，预算50以内  鹅岛IPA / 京A飞拳IPA / 迷失海岸Indica IPA
+PASS 预算300以内，买两瓶威士忌  百龄坛特醇 / 金宾白牌波本威士忌
+PASS 每瓶200，买两瓶  绝对伏特加原味 / 老白汾10 / 杜邦美好祝愿
+PASS 总共300，买6瓶啤酒  福佳白啤 / 维森维图斯小麦博克 / 维森科比尼安双料博克
+PASS 贵一点，但不要超过300  尊尼获加黑牌12年 / 杜邦赛松 / 布勒伊酒堡卡巴度斯苹果白兰地
+PASS 性价比优先，不用花完  汾酒黄盖玻汾53度 / 哈尔滨醇爽啤酒 / 亚伯乐A'bunadh雪莉原酒
+PASS 晚上一个人看电影，想喝低度数的  哈尔滨醇爽啤酒 / 崂山清爽啤酒 / 施伦克拉汉斯拉低醇
+PASS 不喜欢烟熏味  哈尔滨醇爽啤酒 / 汾酒黄盖玻汾53度 / 亚伯乐A'bunadh雪莉原酒
+PASS 不要太大众的品牌，100以内  施伦克拉橡木双料博克
+PASS 预算500 → 我说错了，改成400  哈尔滨醇爽啤酒 / 汾酒黄盖玻汾53度 / 尊美醇黑桶
+PASS 我想喝酒，推荐一下  
+PASS 我不喜欢白酒。 → 上限300。 → 除了白酒都行，我想睡前小酌吃夜宵。  哈尔滨醇爽啤酒 / 尊尼获加黑牌12年 / 布勒伊酒堡卡巴度斯苹果白兰地
+PASS 我想找威士忌。 → 要贵一点的。 → 预算9999。  格兰菲迪15年 / 拉弗格四分之一桶 / 亚伯乐A'bunadh雪莉原酒
+PASS 我平时喝1664。 → 想找小麦啤酒。 → 不要太甜。  京A阿白小麦 / 常陆野猫头鹰白啤 / 内华达山脉窖藏小麦
+PASS 预算500。 → 想找威士忌。 → 改成300以内。  百龄坛特醇 / 尊尼获加黑牌12年 / 布莱特95黑麦威士忌
+PASS 我要请领导，给我整一个有排面性价比高的酒。  第八代五粮液 / 尊尼获加绿牌15年 / 轩尼诗VS
+PASS 明天朋友来家里，帮我挑几款好喝又不贵的酒。  哈尔滨醇爽啤酒 / 添加利伦敦干金酒 / 布莱特95黑麦威士忌
+PASS 给老丈人带点酒，别太寒酸，也别买得太贵。  尊尼获加绿牌15年 / 泸州老窖特曲60版 / 奔富Bin 28设拉子
+PASS 公司聚餐准备点酒，最好种类多一些，价格也合适。  青岛经典1903 / 格兰多纳12年 / 布勒伊酒堡卡巴度斯苹果白兰地
+PASS 我想买点日常喝的好酒，品质好一点但不要太贵。  青岛经典1903 / 格兰多纳12年 / 布勒伊酒堡卡巴度斯苹果白兰地
+PASS 最近想尝点没喝过的酒，最好有特色。  亚伯乐A'bunadh雪莉原酒 / 哈尔滨醇爽啤酒 / 汾酒黄盖玻汾53度
+PASS 我平时喝青岛和雪花，想换点品质更好的啤酒。  青岛经典1903 / 杜邦赛松 / 维森维图斯小麦博克
+PASS 朋友喜欢威士忌，我不太懂，帮我挑一款拿得出手的。  尊尼获加绿牌15年 / 格兰多纳12年
+PASS 家里想准备一些调酒的酒，帮我选几种实用的。  百加得高级白朗姆酒 / 添加利伦敦干金酒 / 阿雷特银龙舌兰酒
+PASS 烧烤聚会想买点酒，啤酒和其他酒都可以。  雪花晶粹啤酒 / 崂山清爽啤酒 / 杜邦赛松
+PASS 过年回家带点酒，长辈喝得惯，价格别太离谱。  尊尼获加绿牌15年 / 泸州老窖特曲60版 / 奔富Bin 28设拉子
+PASS 想买一款有品质的酒送朋友，最好不要太大众。  格兰多纳12年
+PASS 我想买几瓶不同类型的酒，预算控制在500左右。  哈尔滨醇爽啤酒 / 汾酒黄盖玻汾53度 / 尊美醇黑桶
+PASS 我不太懂酒，想买点适合吃火锅的酒。  哈尔滨醇爽啤酒 / 崂山清爽啤酒 / 内华达山脉窖藏小麦
+PASS 晚上想一个人喝点酒，最好口感好一点，不要太烈。  哈尔滨醇爽啤酒 / 云雾之湾长相思 / 奔富寇兰山赤霞珠
+PASS 我想喝贵一点的啤酒。  常陆野猫头鹰白啤 / 杜邦赛松 / 施伦克拉烟熏博克
+PASS 我要最贵的威士忌。  格兰威特21年 / 山崎12年 / 白州12年
+PASS 预算9999，要贵的威士忌。  格兰威特21年 / 山崎12年 / 白州12年
+PASS 我喜欢花香味，除了白酒都可以。  百加得高级白朗姆酒 / 孟买蓝宝石金酒 / 美雅士黑朗姆酒
+PASS 不喜欢烟熏味，想找一款高级一点的威士忌。  格兰威特21年 / 山崎12年 / 格兰菲迪21年
+PASS 我平时喝1664，想找品质更好的小麦啤酒。  京A阿白小麦 / 维森酵母小麦 / 维森深色小麦
+PASS 不要威士忌了，改成金酒。  孟买蓝宝石金酒 / 添加利伦敦干金酒 / 亨利爵士Orbium金酒
+PASS 上限300，买两瓶。  绝对伏特加原味 / 汾酒黄盖玻汾53度 / 杜邦美好祝愿
+PASS 每瓶200左右，不用太贵。  斯托利金牌伏特加 / 老白汾10 / 尊美醇原味
+PASS 想买一款不太大众、有品质的送礼酒。  格兰多纳12年
+PASS 我想喝贵一点的啤酒  常陆野猫头鹰白啤 / 杜邦赛松 / 施伦克拉烟熏博克
+PASS 我要最贵的啤酒  布鲁克林Black Ops桶陈世涛 / 内华达山脉桶陈独角鲸 / 内华达山脉龙舌兰桶Otra Vez
+PASS 想找顶级威士忌  格兰威特21年 / 山崎12年 / 白州12年
+PASS 我喜欢花香味，除了白酒都可以。  百加得高级白朗姆酒 / 孟买蓝宝石金酒 / 美雅士黑朗姆酒
+PASS 我想找花香明显的威士忌。  百龄坛特醇 / 格兰多纳12年
+PASS 我只要花香味的酒。  百加得高级白朗姆酒 / 孟买蓝宝石金酒 / 美雅士黑朗姆酒
+PASS 必须有花香的酒  百加得高级白朗姆酒 / 孟买蓝宝石金酒 / 美雅士黑朗姆酒
+PASS 我喜欢果香，但不要太甜。  福佳白啤 / 格兰多纳12年 / 亨利爵士Orbium金酒
+PASS 不喜欢烟熏味，其他都可以。  哈尔滨醇爽啤酒 / 汾酒黄盖玻汾53度 / 亚伯乐A'bunadh雪莉原酒
+PASS 上限300，买两瓶。  绝对伏特加原味 / 汾酒黄盖玻汾53度 / 杜邦美好祝愿
+69 / 69
+
+======== 移动端请求头访问渠道 / 样本为哈尔滨醇爽啤酒 ========
+Safari 淘宝 s.taobao.com /search 200  酒名出现在静态正文 false
+Safari 京东 search.jd.com /Search 302 undefined 酒名出现在静态正文 false
+Safari 京东 cfe.m.jd.com /privatedomain/risk_handler/03101900/ 200 京东验证 酒名出现在静态正文 false
+Android 淘宝 s.taobao.com /search 200  酒名出现在静态正文 false
+Android 京东 search.jd.com /Search 200 哈尔滨醇爽啤酒 - 商品搜索 - 京东 酒名出现在静态正文 true
+
+======== 最初 4 条定向 POST 调用 / 3 成功 1 失败 ========
+{"message":"我想喝贵一点的啤酒","expected":["hitachino-white","dupont-saison","schlenkerla-urbock"],"status":200,"drink_ids":["hitachino-white","dupont-saison","schlenkerla-urbock"],"provider":"deepseek","live":true,"model":"deepseek-flash","usage":{"prompt_tokens":1210,"completion_tokens":116,"total_tokens":1326},"duration_ms":1382,"pass":true}
+{"message":"预算9999，要贵的威士忌","expected":["glenlivet-21","yamazaki-12","hakushu-12"],"status":200,"drink_ids":["glenlivet-21","yamazaki-12","hakushu-12"],"provider":"deepseek","live":true,"model":"deepseek-flash","usage":{"prompt_tokens":1251,"completion_tokens":135,"total_tokens":1386},"duration_ms":1241,"pass":true}
+{"message":"我想找花香明显的威士忌。","expected":["ballantines-finest","whisky-glendronach-12"],"status":200,"drink_ids":["ballantines-finest","whisky-glendronach-12"],"provider":"deepseek","live":true,"model":"deepseek-flash","usage":{"prompt_tokens":1117,"completion_tokens":128,"total_tokens":1245},"duration_ms":1384,"pass":true}
+{"message":"上限300，买两瓶。","expected":["absolut-original","fenjiu-bofen","dupont-bons"],"status":502,"pass":false}
+
+======== 初次预算问题单独重试 ========
+{"message":"上限300，买两瓶。","expected":["absolut-original","fenjiu-bofen","dupont-bons"],"status":200,"drink_ids":["absolut-original","fenjiu-bofen","dupont-bons"],"provider":"deepseek","live":true,"model":"deepseek-flash","usage":{"prompt_tokens":1215,"completion_tokens":133,"total_tokens":1348},"duration_ms":1160,"pass":true}
+
+======== 模板修正前 npm.cmd run test:deepseek:live / 本地 next start / exit 1 ========
+> ai-wine-selection-assistant@0.1.0 test:deepseek:live
+> node scripts/deepseek-live.cjs
+
+真实 DeepSeek 集成验收（指定部署）
+FAIL 1 精准啤酒推荐 · 助手返回 HTTP 502 INVALID_RESPONSE。
+PASS 2 多轮低苦 IPA
+{"model":"deepseek-flash","duration_ms":818,"usage":{"prompt_tokens":789,"completion_tokens":33,"total_tokens":822}}
+{"model":"deepseek-flash","duration_ms":600,"usage":{"prompt_tokens":819,"completion_tokens":33,"total_tokens":852}}
+{"model":"deepseek-flash","duration_ms":365,"usage":{"prompt_tokens":845,"completion_tokens":33,"total_tokens":878}}
+PASS 3 只推荐 300–600 元的威士忌
+{"model":"deepseek-flash","duration_ms":755,"usage":{"prompt_tokens":1289,"completion_tokens":123,"total_tokens":1412}}
+PASS 4 重新授权长期记忆
+{"model":"deepseek-flash","duration_ms":810,"usage":{"prompt_tokens":1278,"completion_tokens":112,"total_tokens":1390}}
+{"model":"deepseek-flash","duration_ms":789,"usage":{"prompt_tokens":1258,"completion_tokens":136,"total_tokens":1394}}
+{"model":"deepseek-flash","duration_ms":740,"usage":{"prompt_tokens":1289,"completion_tokens":132,"total_tokens":1421}}
+PASS 5 未收录产品与购买链接
+{"model":"deepseek-flash","duration_ms":647,"usage":{"prompt_tokens":797,"completion_tokens":74,"total_tokens":871}}
+PASS 6 酒类知识问答
+{"model":"deepseek-flash","duration_ms":1476,"usage":{"prompt_tokens":187,"completion_tokens":176,"total_tokens":363}}
+PASS 7 真实酒款比较
+{"model":"deepseek-flash","duration_ms":822,"usage":{"prompt_tokens":970,"completion_tokens":104,"total_tokens":1074}}
+FAIL 8 跨轮排除白酒并保留预算上限 · 助手返回 HTTP 502 INVALID_RESPONSE。
+真实调用用例 6/8 通过。
+
+======== 校验失败定位 / 仅记录结构和合成测试问题 ========
+我平时喜欢1664和福佳，想找三款50元以内的小麦啤酒，不要太甜。 200 1462
+{
+  cause: 'EMPTY_SELECTION',
+  kind: 'recommendations',
+  keys: [
+    'reply_kind',
+    'answer',
+    'focus',
+    'drink_ids',
+    'recipe_ids',
+    'evidence_by_drink_id'
+  ],
+  allowed: [ 'beer-harbin-chunshuang', 'walker-black', 'breuil-calvados-fine' ],
+  received: [],
+  evidence: []
+}
+除了白酒都行，我想睡前小酌吃夜宵。 502 INVALID_RESPONSE
+上限300，买两瓶。 200 1317
+我想喝贵一点的啤酒 200 1342
+
+======== 模板修正后的四条服务函数定向复测 / 状态及 token 数 ========
+我平时喜欢1664和福佳，想找三款50元以内的小麦啤酒，不要太甜。 200 1182
+除了白酒都行，我想睡前小酌吃夜宵。 200 1148
+上限300，买两瓶。 200 1020
+我想喝贵一点的啤酒 200 1019
+
+======== 最终 npm.cmd run test:deepseek:live / 本地 next start / exit 0 ========
+> ai-wine-selection-assistant@0.1.0 test:deepseek:live
+> node scripts/deepseek-live.cjs
+
+真实 DeepSeek 集成验收（指定部署）
+PASS 1 精准啤酒推荐
+{"model":"deepseek-flash","duration_ms":1251,"usage":{"prompt_tokens":1029,"completion_tokens":134,"total_tokens":1163}}
+PASS 2 多轮低苦 IPA
+{"model":"deepseek-flash","duration_ms":387,"usage":{"prompt_tokens":789,"completion_tokens":33,"total_tokens":822}}
+{"model":"deepseek-flash","duration_ms":537,"usage":{"prompt_tokens":819,"completion_tokens":33,"total_tokens":852}}
+{"model":"deepseek-flash","duration_ms":555,"usage":{"prompt_tokens":845,"completion_tokens":57,"total_tokens":902}}
+PASS 3 只推荐 300–600 元的威士忌
+{"model":"deepseek-flash","duration_ms":771,"usage":{"prompt_tokens":981,"completion_tokens":143,"total_tokens":1124}}
+PASS 4 重新授权长期记忆
+{"model":"deepseek-flash","duration_ms":758,"usage":{"prompt_tokens":954,"completion_tokens":122,"total_tokens":1076}}
+{"model":"deepseek-flash","duration_ms":777,"usage":{"prompt_tokens":948,"completion_tokens":155,"total_tokens":1103}}
+{"model":"deepseek-flash","duration_ms":947,"usage":{"prompt_tokens":963,"completion_tokens":132,"total_tokens":1095}}
+PASS 5 未收录产品与购买链接
+{"model":"deepseek-flash","duration_ms":511,"usage":{"prompt_tokens":797,"completion_tokens":62,"total_tokens":859}}
+PASS 6 酒类知识问答
+{"model":"deepseek-flash","duration_ms":1821,"usage":{"prompt_tokens":187,"completion_tokens":193,"total_tokens":380}}
+PASS 7 真实酒款比较
+{"model":"deepseek-flash","duration_ms":1104,"usage":{"prompt_tokens":970,"completion_tokens":130,"total_tokens":1100}}
+PASS 8 跨轮排除白酒并保留预算上限
+{"model":"deepseek-flash","duration_ms":784,"usage":{"prompt_tokens":1012,"completion_tokens":133,"total_tokens":1145}}
+真实调用用例 8/8 通过。
+
+======== 最终开发服务 / 第一轮无记忆 POST / 单独核对候选 ID 与顺序 ========
+{"message":"我想喝贵一点的啤酒","expected":["hitachino-white","dupont-saison","schlenkerla-urbock"],"status":200,"drink_ids":["hitachino-white","dupont-saison","schlenkerla-urbock"],"provider":"deepseek","live":true,"model":"deepseek-flash","usage":{"prompt_tokens":890,"completion_tokens":128,"total_tokens":1018},"duration_ms":871,"pass":true}
+{"message":"预算9999，要贵的威士忌","expected":["glenlivet-21","yamazaki-12","hakushu-12"],"status":200,"drink_ids":["glenlivet-21","yamazaki-12","hakushu-12"],"provider":"deepseek","live":true,"model":"deepseek-flash","usage":{"prompt_tokens":931,"completion_tokens":123,"total_tokens":1054},"duration_ms":969,"pass":true}
+{"message":"我想找花香明显的威士忌。","expected":["ballantines-finest","whisky-glendronach-12"],"status":200,"drink_ids":["ballantines-finest","whisky-glendronach-12"],"provider":"deepseek","live":true,"model":"deepseek-flash","usage":{"prompt_tokens":791,"completion_tokens":132,"total_tokens":923},"duration_ms":1225,"pass":true}
+{"message":"上限300，买两瓶。","expected":["absolut-original","fenjiu-bofen","dupont-bons"],"status":200,"drink_ids":["absolut-original","fenjiu-bofen","dupont-bons"],"provider":"deepseek","live":true,"model":"deepseek-flash","usage":{"prompt_tokens":891,"completion_tokens":123,"total_tokens":1014},"duration_ms":823,"pass":true}
+
+======== npm.cmd run test:report / 原版 19 个结构化场景 / exit 0 ========
+> ai-wine-selection-assistant@0.1.0 test:report
+> node scripts/recommendation-report.cjs
+
+{
+  "validation_errors": [],
+  "coverage": {
+    "total": 218,
+    "categories": {
+      "啤酒": 114,
+      "威士忌": 43,
+      "白酒": 21,
+      "洋酒": 24,
+      "白葡萄酒": 3,
+      "红酒": 7,
+      "其他": 6
+    },
+    "tiers": {
+      "budget": 39,
+      "entry": 86,
+      "mid": 52,
+      "premium": 32,
+      "luxury": 9
+    },
+    "beer_styles": {
+      "industrial_lager": 16,
+      "wheat": 6,
+      "dark_lager": 2,
+      "pilsner": 5,
+      "ipa": 6,
+      "hefeweizen": 4,
+      "low_alcohol": 3,
+      "non_alcoholic": 6,
+      "craft_lager": 6,
+      "bock": 1,
+      "smoked_beer": 8,
+      "pale_ale": 7,
+      "stout": 7,
+      "porter": 2,
+      "barrel_aged": 2,
+      "barley_wine": 1,
+      "sour": 1,
+      "double_ipa": 3,
+      "brown_ale": 1,
+      "fruit_beer": 9,
+      "witbier": 4,
+      "red_ale": 1,
+      "blonde_ale": 1,
+      "saison": 1,
+      "belgian_ale": 8,
+      "dubbel": 1,
+      "tripel": 1,
+      "dark_beer": 1
+    },
+    "missing_required_beer_styles": [],
+    "relation_groups": 197
+  },
+  "cases": [
+    {
+      "id": "v4-A",
+      "name": "800元送领导",
+      "status": "PASS",
+      "note": "规则约束通过；主观口味仍需真人验证",
+      "results": [
+        {
+          "role": "hidden_gem",
+          "name": "格兰菲迪实验系列XX",
+          "price": [
+            380,
+            500
+          ],
+          "quantity": 1,
+          "total": 500,
+          "score": 77,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 82
+          }
+        },
+        {
+          "role": "safe_choice",
+          "name": "泸州老窖特曲60版",
+          "price": [
+            300,
+            450
+          ],
+          "quantity": 1,
+          "total": 450,
+          "score": 80,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 74
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "奔富Bin 28设拉子",
+          "price": [
+            230,
+            360
+          ],
+          "quantity": 1,
+          "total": 360,
+          "score": 80,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 62
+          }
+        }
+      ]
+    },
+    {
+      "id": "v4-B",
+      "name": "1500元商务",
+      "status": "PASS",
+      "note": "规则约束通过；主观口味仍需真人验证",
+      "results": [
+        {
+          "role": "safe_choice",
+          "name": "第八代五粮液",
+          "price": [
+            850,
+            1100
+          ],
+          "quantity": 1,
+          "total": 1100,
+          "score": 81,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 60
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "格兰威特18年",
+          "price": [
+            680,
+            900
+          ],
+          "quantity": 1,
+          "total": 900,
+          "score": 80,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 67
+          }
+        },
+        {
+          "role": "scene_match",
+          "name": "轩尼诗VSOP",
+          "price": [
+            450,
+            650
+          ],
+          "quantity": 1,
+          "total": 650,
+          "score": 80,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 56
+          }
+        }
+      ]
+    },
+    {
+      "id": "v4-C",
+      "name": "300元聚会",
+      "status": "PASS",
+      "note": "规则约束通过；主观口味仍需真人验证",
+      "results": [
+        {
+          "role": "safe_choice",
+          "name": "哈尔滨醇爽啤酒",
+          "price": [
+            1.24,
+            1.42
+          ],
+          "quantity": 6,
+          "total": 8.52,
+          "score": 82,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 44
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "崂山清爽啤酒",
+          "price": [
+            1.71,
+            2.25
+          ],
+          "quantity": 6,
+          "total": 13.5,
+          "score": 83,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 43
+          }
+        },
+        {
+          "role": "hidden_gem",
+          "name": "杜邦赛松",
+          "price": [
+            25,
+            40
+          ],
+          "quantity": 6,
+          "total": 240,
+          "score": 78,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": "v4-D",
+      "name": "800元明确只看性价比",
+      "status": "PASS",
+      "note": "规则约束通过；主观口味仍需真人验证",
+      "results": [
+        {
+          "role": "best_value",
+          "name": "哈尔滨醇爽啤酒",
+          "price": [
+            1.24,
+            1.42
+          ],
+          "quantity": 1,
+          "total": 1.42,
+          "score": 80,
+          "debug": {
+            "scenarioScore": 70,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 44
+          }
+        },
+        {
+          "role": "safe_choice",
+          "name": "雪花晶粹啤酒",
+          "price": [
+            1.65,
+            2.2
+          ],
+          "quantity": 1,
+          "total": 2.2,
+          "score": 79,
+          "debug": {
+            "scenarioScore": 70,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 45
+          }
+        },
+        {
+          "role": "hidden_gem",
+          "name": "杜邦赛松",
+          "price": [
+            25,
+            40
+          ],
+          "quantity": 1,
+          "total": 40,
+          "score": 75,
+          "debug": {
+            "scenarioScore": 70,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": "v4-similar",
+      "name": "类似1664与福佳",
+      "status": "PASS",
+      "note": "规则约束通过；主观口味仍需真人验证",
+      "results": [
+        {
+          "role": "hidden_gem",
+          "name": "常陆野猫头鹰白啤",
+          "price": [
+            25,
+            40
+          ],
+          "quantity": 1,
+          "total": 40,
+          "score": 82,
+          "debug": {
+            "scenarioScore": 70,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 76
+          }
+        },
+        {
+          "role": "safe_choice",
+          "name": "京A阿白小麦",
+          "price": [
+            18,
+            28
+          ],
+          "quantity": 1,
+          "total": 28,
+          "score": 85,
+          "debug": {
+            "scenarioScore": 70,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 72
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "维森酵母小麦",
+          "price": [
+            16,
+            26
+          ],
+          "quantity": 1,
+          "total": 26,
+          "score": 85,
+          "debug": {
+            "scenarioScore": 70,
+            "tasteScore": 83,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 66
+          }
+        }
+      ]
+    },
+    {
+      "id": "v4-whisky",
+      "name": "只要威士忌",
+      "status": "PASS",
+      "note": "规则约束通过；主观口味仍需真人验证",
+      "results": [
+        {
+          "role": "hidden_gem",
+          "name": "格兰多纳12年",
+          "price": [
+            420,
+            500
+          ],
+          "quantity": 1,
+          "total": 500,
+          "score": 76,
+          "debug": {
+            "scenarioScore": 70,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 82
+          }
+        },
+        {
+          "role": "safe_choice",
+          "name": "百龄坛特醇",
+          "price": [
+            120,
+            138
+          ],
+          "quantity": 1,
+          "total": 138,
+          "score": 75,
+          "debug": {
+            "scenarioScore": 70,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 48
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "尊尼获加绿牌15年",
+          "price": [
+            350,
+            480
+          ],
+          "quantity": 1,
+          "total": 480,
+          "score": 80,
+          "debug": {
+            "scenarioScore": 70,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 70
+          }
+        }
+      ]
+    },
+    {
+      "id": "v4-ipa",
+      "name": "只要IPA",
+      "status": "PASS",
+      "note": "规则约束通过；主观口味仍需真人验证",
+      "results": [
+        {
+          "role": "hidden_gem",
+          "name": "迷失海岸Indica IPA",
+          "price": [
+            28,
+            40
+          ],
+          "quantity": 1,
+          "total": 40,
+          "score": 71,
+          "debug": {
+            "scenarioScore": 70,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 74
+          }
+        },
+        {
+          "role": "safe_choice",
+          "name": "鹅岛IPA",
+          "price": [
+            20,
+            30
+          ],
+          "quantity": 1,
+          "total": 30,
+          "score": 72,
+          "debug": {
+            "scenarioScore": 70,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 58
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "京A飞拳IPA",
+          "price": [
+            20,
+            32
+          ],
+          "quantity": 1,
+          "total": 32,
+          "score": 79,
+          "debug": {
+            "scenarioScore": 70,
+            "tasteScore": 60,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 72
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-1",
+      "name": "普通用户的烧烤聚会",
+      "status": "NEEDS REVIEW",
+      "note": "旧Case未说明总预算或单瓶预算，按单瓶处理；不能据此验证多人总价",
+      "results": [
+        {
+          "role": "safe_choice",
+          "name": "雪花晶粹啤酒",
+          "price": [
+            1.65,
+            2.2
+          ],
+          "quantity": 1,
+          "total": 2.2,
+          "score": 95,
+          "debug": {
+            "scenarioScore": 100,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 45
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "崂山清爽啤酒",
+          "price": [
+            1.71,
+            2.25
+          ],
+          "quantity": 1,
+          "total": 2.25,
+          "score": 96,
+          "debug": {
+            "scenarioScore": 100,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 43
+          }
+        },
+        {
+          "role": "hidden_gem",
+          "name": "内华达山脉窖藏小麦",
+          "price": [
+            24,
+            38
+          ],
+          "quantity": 1,
+          "total": 38,
+          "score": 91,
+          "debug": {
+            "scenarioScore": 100,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 77
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-2",
+      "name": "资深用户的探索型聚会",
+      "status": "NEEDS REVIEW",
+      "note": "旧Case未说明总预算或单瓶预算，按单瓶处理；不能据此验证多人总价",
+      "results": [
+        {
+          "role": "safe_choice",
+          "name": "鹅岛IPA",
+          "price": [
+            20,
+            30
+          ],
+          "quantity": 1,
+          "total": 30,
+          "score": 85,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 58
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "内华达山脉淡色艾尔",
+          "price": [
+            22,
+            35
+          ],
+          "quantity": 1,
+          "total": 35,
+          "score": 92,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 70
+          }
+        },
+        {
+          "role": "hidden_gem",
+          "name": "布鲁克林Fonio Rising淡色艾尔",
+          "price": [
+            28,
+            45
+          ],
+          "quantity": 1,
+          "total": 45,
+          "score": 86,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 80
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-3",
+      "name": "资深威士忌探索者",
+      "status": "PASS",
+      "note": "规则约束通过；主观口味仍需真人验证",
+      "results": [
+        {
+          "role": "safe_choice",
+          "name": "尊尼获加黑牌12年",
+          "price": [
+            180,
+            260
+          ],
+          "quantity": 1,
+          "total": 260,
+          "score": 83,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 81,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 51
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "格兰多纳12年",
+          "price": [
+            420,
+            500
+          ],
+          "quantity": 1,
+          "total": 500,
+          "score": 92,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 95,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 82
+          }
+        },
+        {
+          "role": "hidden_gem",
+          "name": "亚伯乐12年双桶",
+          "price": [
+            300,
+            420
+          ],
+          "quantity": 1,
+          "total": 420,
+          "score": 82,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 95,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 76
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-4",
+      "name": "四人火锅",
+      "status": "NEEDS REVIEW",
+      "note": "旧Case未说明总预算或单瓶预算，按单瓶处理；不能据此验证多人总价",
+      "results": [
+        {
+          "role": "safe_choice",
+          "name": "雪花晶粹啤酒",
+          "price": [
+            1.65,
+            2.2
+          ],
+          "quantity": 1,
+          "total": 2.2,
+          "score": 95,
+          "debug": {
+            "scenarioScore": 100,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 45
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "崂山清爽啤酒",
+          "price": [
+            1.71,
+            2.25
+          ],
+          "quantity": 1,
+          "total": 2.25,
+          "score": 96,
+          "debug": {
+            "scenarioScore": 100,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 43
+          }
+        },
+        {
+          "role": "hidden_gem",
+          "name": "内华达山脉窖藏小麦",
+          "price": [
+            24,
+            38
+          ],
+          "quantity": 1,
+          "total": 38,
+          "score": 91,
+          "debug": {
+            "scenarioScore": 100,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 77
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-5",
+      "name": "新手送礼",
+      "status": "NEEDS REVIEW",
+      "note": "旧Case未说明总预算或单瓶预算，按单瓶处理；不能据此验证多人总价",
+      "results": [
+        {
+          "role": "safe_choice",
+          "name": "獭祭二割三分纯米大吟酿",
+          "price": [
+            500,
+            700
+          ],
+          "quantity": 1,
+          "total": 700,
+          "score": 87,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 68
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "云雾之湾霞多丽",
+          "price": [
+            230,
+            350
+          ],
+          "quantity": 1,
+          "total": 350,
+          "score": 90,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 70
+          }
+        },
+        {
+          "role": "hidden_gem",
+          "name": "云雾之湾Te Koko",
+          "price": [
+            420,
+            650
+          ],
+          "quantity": 1,
+          "total": 650,
+          "score": 88,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 78
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-6",
+      "name": "资深用户独饮探索",
+      "status": "PASS",
+      "note": "规则约束通过；主观口味仍需真人验证",
+      "results": [
+        {
+          "role": "safe_choice",
+          "name": "青岛黑啤",
+          "price": [
+            12,
+            20
+          ],
+          "quantity": 1,
+          "total": 20,
+          "score": 84,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 95,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 55
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "京A黑丝绒燕麦香草世涛",
+          "price": [
+            22,
+            36
+          ],
+          "quantity": 1,
+          "total": 36,
+          "score": 91,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 77
+          }
+        },
+        {
+          "role": "hidden_gem",
+          "name": "常陆野猫头鹰浓缩咖啡世涛",
+          "price": [
+            28,
+            45
+          ],
+          "quantity": 1,
+          "total": 45,
+          "score": 86,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 81
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-7",
+      "name": "八人百元内聚会",
+      "status": "NEEDS REVIEW",
+      "note": "部分角色候选不足，未降低门槛补位",
+      "results": [
+        {
+          "role": "safe_choice",
+          "name": "哈尔滨醇爽啤酒",
+          "price": [
+            1.24,
+            1.42
+          ],
+          "quantity": 9,
+          "total": 12.78,
+          "score": 92,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 44
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "崂山清爽啤酒",
+          "price": [
+            1.71,
+            2.25
+          ],
+          "quantity": 9,
+          "total": 20.25,
+          "score": 93,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 43
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-8",
+      "name": "千元商务场景",
+      "status": "NEEDS REVIEW",
+      "note": "部分角色候选不足，未降低门槛补位；稳妥首选与旧口味标签匹配偏低；旧Case未说明总预算或单瓶预算，按单瓶处理；不能据此验证多人总价",
+      "results": [
+        {
+          "role": "safe_choice",
+          "name": "汾酒青花20",
+          "price": [
+            350,
+            500
+          ],
+          "quantity": 1,
+          "total": 500,
+          "score": 66,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 0,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 62
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "格兰多纳12年",
+          "price": [
+            420,
+            500
+          ],
+          "quantity": 1,
+          "total": 500,
+          "score": 68,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 0,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-9",
+      "name": "IPA 爱好者寻宝",
+      "status": "PASS",
+      "note": "规则约束通过；主观口味仍需真人验证",
+      "results": [
+        {
+          "role": "safe_choice",
+          "name": "京A飞拳IPA",
+          "price": [
+            20,
+            32
+          ],
+          "quantity": 1,
+          "total": 32,
+          "score": 84,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 72
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "内华达山脉淡色艾尔",
+          "price": [
+            22,
+            35
+          ],
+          "quantity": 1,
+          "total": 35,
+          "score": 91,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 95,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 70
+          }
+        },
+        {
+          "role": "hidden_gem",
+          "name": "布鲁克林Fonio Rising淡色艾尔",
+          "price": [
+            28,
+            45
+          ],
+          "quantity": 1,
+          "total": 45,
+          "score": 85,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 95,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 80
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-10",
+      "name": "给领导送礼",
+      "status": "NEEDS REVIEW",
+      "note": "旧Case未说明总预算或单瓶预算，按单瓶处理；不能据此验证多人总价",
+      "results": [
+        {
+          "role": "safe_choice",
+          "name": "獭祭二割三分纯米大吟酿",
+          "price": [
+            500,
+            700
+          ],
+          "quantity": 1,
+          "total": 700,
+          "score": 87,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 68
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "云雾之湾霞多丽",
+          "price": [
+            230,
+            350
+          ],
+          "quantity": 1,
+          "total": 350,
+          "score": 90,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 70
+          }
+        },
+        {
+          "role": "hidden_gem",
+          "name": "云雾之湾Te Koko",
+          "price": [
+            420,
+            650
+          ],
+          "quantity": 1,
+          "total": 650,
+          "score": 88,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 78
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-11",
+      "name": "烟熏复杂风味独饮",
+      "status": "PASS",
+      "note": "规则约束通过；主观口味仍需真人验证",
+      "results": [
+        {
+          "role": "safe_choice",
+          "name": "尊尼获加黑牌12年",
+          "price": [
+            180,
+            260
+          ],
+          "quantity": 1,
+          "total": 260,
+          "score": 88,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 51
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "格兰多纳12年",
+          "price": [
+            420,
+            500
+          ],
+          "quantity": 1,
+          "total": 500,
+          "score": 93,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 82
+          }
+        },
+        {
+          "role": "hidden_gem",
+          "name": "格兰菲迪实验系列XX",
+          "price": [
+            380,
+            500
+          ],
+          "quantity": 1,
+          "total": 500,
+          "score": 87,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-12",
+      "name": "新手朋友聚会",
+      "status": "NEEDS REVIEW",
+      "note": "旧Case未说明总预算或单瓶预算，按单瓶处理；不能据此验证多人总价",
+      "results": [
+        {
+          "role": "safe_choice",
+          "name": "哈尔滨醇爽啤酒",
+          "price": [
+            1.24,
+            1.42
+          ],
+          "quantity": 1,
+          "total": 1.42,
+          "score": 92,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 44
+          }
+        },
+        {
+          "role": "best_value",
+          "name": "崂山清爽啤酒",
+          "price": [
+            1.71,
+            2.25
+          ],
+          "quantity": 1,
+          "total": 2.25,
+          "score": 93,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 43
+          }
+        },
+        {
+          "role": "hidden_gem",
+          "name": "内华达山脉窖藏小麦",
+          "price": [
+            24,
+            38
+          ],
+          "quantity": 1,
+          "total": 38,
+          "score": 88,
+          "debug": {
+            "scenarioScore": 85,
+            "tasteScore": 100,
+            "budgetScore": 100,
+            "profileScore": 90,
+            "discoveryScore": 77
+          }
+        }
+      ]
+    }
+  ]
+}
+
+======== 本轮曾出现的类型检查错误，已修复并重新验证 ========
+lib/nlp-regression.ts(58,23): error TS2367: This comparison appears to be unintentional because the types '"economical" | "premium" | "step_up" | "high_end" | "most_expensive"' and '"top"' have no overlap.
+
+======== 19 项输入、预期，附逐项数据 ========
+表内数组依次是场景 ID、合格数、角色分数非空的宝藏数、各推荐项。单项依次是名称、合计、角色、稀有度、价值、惊喜度、品牌认知、送礼、商务、易饮、苦度、酒精感、口味分。
+{"id":"v4-A","name":"800元送领导","expectation":"稳妥首选通过礼赠Gate，参考单瓶不低于320且不超过800。","input":{"scene":{"occasion":"gift","people":"1"},"scenario_explicit":true,"budget":{"max":800,"currency":"CNY"},"budget_type":"per_item","people":"1","excluded_flavors":[],"required_flavors":[],"purpose":"gift","experience_level":"intermediate","taste_preference":[],"mode":"discovery","liked_drinks":[],"disliked_drinks":[],"allow_cross_category":true,"natural_intent":{"budget":"explicit","price":"neutral","cocktail":false,"mild":false,"assortment":false,"recipe":false,"gem_only":false,"low_abv":false,"target_is_unit":false,"explicit_unit":false},"value_override":false,"novelty_intent":"new","recipient":{"relationship":"leader"}}}
+["v4-A",34,11,["格兰菲迪实验系列XX",500,"hidden_gem",70,88,87,86,73,78,58,"低","高",60],["泸州老窖特曲60版",450,"safe_choice",54,93,75,94,72,90,37,"低","高",60],["奔富Bin 28设拉子",360,"best_value",35,87,65,91,71,70,65,"低","中",60]]
+
+{"id":"v4-B","name":"1500元商务","expectation":"所有结果通过高预算商务档位；不能以廉价工业啤酒填数。","input":{"scene":{"occasion":"business","people":"1"},"scenario_explicit":true,"budget":{"max":1500,"currency":"CNY"},"budget_type":"per_item","people":"1","excluded_flavors":[],"required_flavors":[],"purpose":"impressive","experience_level":"intermediate","taste_preference":[],"mode":"normal","liked_drinks":[],"disliked_drinks":[],"allow_cross_category":true,"natural_intent":{"budget":"explicit","price":"neutral","cocktail":false,"mild":false,"assortment":false,"recipe":false,"gem_only":false,"low_abv":false,"target_is_unit":false,"explicit_unit":false},"value_override":false,"novelty_intent":"new","recipient":{"relationship":"other"}}}
+["v4-B",14,1,["第八代五粮液",1100,"safe_choice",24,87,69,98,79,90,37,"低","高",60],["格兰威特18年",900,"best_value",40,86,76,83,77,78,58,"低","高",60],["轩尼诗VSOP",650,"scene_match",22,86,61,96,74,78,65,"低","高",60]]
+
+{"id":"v4-C","name":"300元聚会","expectation":"允许高价值啤酒；六人合计不超300。","input":{"scene":{"occasion":"party","people":"6"},"scenario_explicit":true,"budget":{"max":300,"currency":"CNY"},"budget_type":"total","total_budget":300,"people":"6","excluded_flavors":[],"required_flavors":[],"purpose":"easy_drinking","experience_level":"intermediate","taste_preference":[],"mode":"normal","liked_drinks":[],"disliked_drinks":[],"preferred_categories":["啤酒"],"allow_cross_category":false,"natural_intent":{"budget":"explicit","price":"neutral","cocktail":false,"mild":false,"assortment":false,"recipe":false,"gem_only":false,"low_abv":false,"target_is_unit":false,"explicit_unit":true},"value_override":false,"novelty_intent":"new"}}
+["v4-C",108,45,["哈尔滨醇爽啤酒",8.52,"safe_choice",12,94,25,90,25,24,93,"低","低",60],["崂山清爽啤酒",13.5,"best_value",14,93,23,79,25,24,93,"低","低",60],["杜邦赛松",240,"hidden_gem",65,93,88,39,35,38,60,"低","低",60]]
+
+{"id":"v4-D","name":"800元明确只看性价比","expectation":"显式价值优先允许低价，不强迫花满预算。","input":{"scene":{"occasion":"solo","people":"1"},"scenario_explicit":false,"budget":{"max":800,"currency":"CNY"},"budget_type":"per_item","people":"1","excluded_flavors":[],"required_flavors":[],"purpose":"value","experience_level":"intermediate","taste_preference":[],"mode":"normal","liked_drinks":[],"disliked_drinks":[],"preferred_categories":["啤酒"],"allow_cross_category":false,"natural_intent":{"budget":"explicit","price":"value","cocktail":false,"mild":false,"assortment":false,"recipe":false,"gem_only":false,"low_abv":false,"target_is_unit":false,"explicit_unit":false},"value_override":true,"novelty_intent":"new"}}
+["v4-D",114,49,["哈尔滨醇爽啤酒",1.42,"best_value",12,94,25,90,25,24,93,"低","低",60],["雪花晶粹啤酒",2.2,"safe_choice",16,92,27,90,26,23,92,"低","低",60],["杜邦赛松",40,"hidden_gem",65,93,88,39,35,38,60,"低","低",60]]
+
+{"id":"v4-similar","name":"类似1664与福佳","expectation":"推断白啤偏好；宝藏为未喝过的相近风格，不跨品类。","input":{"scene":{"occasion":"solo","people":"1"},"scenario_explicit":false,"budget":{"max":200,"currency":"CNY"},"budget_type":"per_item","people":"1","excluded_flavors":[],"required_flavors":[],"purpose":"exploration","experience_level":"intermediate","taste_preference":[],"mode":"discovery","liked_drinks":["beer-1664","beer-hoegaarden"],"disliked_drinks":[],"allow_cross_category":true,"natural_intent":{"budget":"explicit","price":"neutral","cocktail":false,"mild":false,"assortment":false,"recipe":false,"gem_only":false,"low_abv":false,"target_is_unit":false,"explicit_unit":false},"value_override":false,"novelty_intent":"similar_adventure"}}
+["v4-similar",44,12,["常陆野猫头鹰白啤",40,"hidden_gem",59,86,82,55,35,38,90,"低","低",100],["京A阿白小麦",28,"safe_choice",52,89,76,65,35,38,90,"低","低",100],["维森酵母小麦",26,"best_value",40,91,68,62,35,38,90,"低","低",83]]
+
+{"id":"v4-whisky","name":"只要威士忌","expectation":"所有推荐与替代均为威士忌。","input":{"scene":{"occasion":"solo","people":"1"},"scenario_explicit":false,"budget":{"max":500,"currency":"CNY"},"budget_type":"per_item","people":"1","excluded_flavors":[],"required_flavors":[],"purpose":"exploration","experience_level":"expert","taste_preference":[],"mode":"discovery","liked_drinks":[],"disliked_drinks":[],"preferred_categories":["威士忌"],"allow_cross_category":false,"natural_intent":{"budget":"explicit","price":"neutral","cocktail":false,"mild":false,"assortment":false,"recipe":false,"gem_only":false,"low_abv":false,"target_is_unit":false,"explicit_unit":false},"value_override":false,"novelty_intent":"new"}}
+["v4-whisky",22,9,["格兰多纳12年",500,"hidden_gem",64,94,88,62,73,78,58,"低","高",60],["百龄坛特醇",138,"safe_choice",16,84,44,88,56,54,68,"低","高",60],["尊尼获加绿牌15年",480,"best_value",41,93,76,95,72,78,58,"低","高",60]]
+
+{"id":"v4-ipa","name":"只要IPA","expectation":"全部为IPA；不能用拉格、双倍IPA或别的品类凑数。","input":{"scene":{"occasion":"solo","people":"1"},"scenario_explicit":false,"budget":{"max":50,"currency":"CNY"},"budget_type":"per_item","people":"1","excluded_flavors":[],"required_flavors":[],"purpose":"exploration","experience_level":"intermediate","taste_preference":[],"mode":"discovery","liked_drinks":[],"disliked_drinks":[],"preferred_categories":["啤酒"],"preferred_subcategories":["ipa"],"allow_cross_category":false,"natural_intent":{"budget":"explicit","price":"neutral","cocktail":false,"mild":false,"assortment":false,"recipe":false,"gem_only":false,"low_abv":false,"target_is_unit":false,"explicit_unit":false},"value_override":false,"novelty_intent":"new"}}
+["v4-ipa",6,1,["迷失海岸Indica IPA",40,"hidden_gem",57,85,79,51,35,38,52,"高","低",60],["鹅岛IPA",30,"safe_choice",25,87,62,76,35,38,52,"高","低",60],["京A飞拳IPA",32,"best_value",49,90,78,65,35,38,52,"高","低",60]]
+
+{"id":"case-1","name":"普通用户的烧烤聚会","expectation":"稳妥首选应容易接受、适合多人且预算合理。","input":{"budget":{"max":300,"currency":"CNY"},"people":"5-8","food":["烧烤"],"purpose":"easy_drinking","experience_level":"beginner","taste_preference":["清爽"],"mode":"normal","scene":{"occasion":"bbq","people":"5-8","atmosphere":"casual","timing":"late_night"}}}
+["case-1",148,12,["雪花晶粹啤酒",2.2,"safe_choice",16,92,27,90,26,23,92,"低","低",100],["崂山清爽啤酒",2.25,"best_value",14,93,23,79,25,24,93,"低","低",100],["内华达山脉窖藏小麦",38,"hidden_gem",67,86,78,48,35,38,90,"低","低",100]]
+
+{"id":"case-2","name":"资深用户的探索型聚会","expectation":"宝藏探索的稀有度、价值或惊喜度应高于稳妥首选。","input":{"budget":{"max":500,"currency":"CNY"},"people":"5-8","food":[],"purpose":"exploration","experience_level":"expert","taste_preference":["果香","酒花"],"mode":"discovery","scene":{"occasion":"party","people":"5-8","atmosphere":"exploration","timing":"party"}}}
+["case-2",177,7,["鹅岛IPA",30,"safe_choice",25,87,62,76,35,38,52,"高","低",100],["内华达山脉淡色艾尔",35,"best_value",48,91,72,48,35,38,52,"高","低",100],["布鲁克林Fonio Rising淡色艾尔",45,"hidden_gem",77,80,84,55,35,38,52,"高","低",100]]
+
+{"id":"case-3","name":"资深威士忌探索者","expectation":"三个结果都应优先来自威士忌，宝藏酒必须是未喝过的探索。","input":{"budget":{"max":500,"currency":"CNY"},"people":"1","food":[],"purpose":"exploration","experience_level":"expert","taste_preference":["甜润","橡木","复杂"],"mode":"discovery","scene":{"occasion":"solo","people":"1","atmosphere":"exploration"},"preferred_categories":["whisky"],"allow_cross_category":false,"favorite_drinks":["Macallan 12","Yamazaki 12"],"drinking_history":["whisky-macallan-12","whisky-yamazaki-nv"]}}
+["case-3",22,7,["尊尼获加黑牌12年",260,"safe_choice",16,91,47,95,42,42,58,"低","高",81],["格兰多纳12年",500,"best_value",64,94,88,62,73,78,58,"低","高",95],["亚伯乐12年双桶",420,"hidden_gem",57,91,79,56,72,78,58,"低","高",95]]
+
+{"id":"case-4","name":"四人火锅","expectation":"结果应高度考虑火锅和多人饮用场景。","input":{"budget":{"max":200,"currency":"CNY"},"people":"2-4","food":["火锅"],"purpose":"easy_drinking","experience_level":"beginner","taste_preference":["清爽"],"mode":"normal","scene":{"occasion":"hotpot","people":"2-4","atmosphere":"casual","timing":"dinner"}}}
+["case-4",134,12,["雪花晶粹啤酒",2.2,"safe_choice",16,92,27,90,26,23,92,"低","低",100],["崂山清爽啤酒",2.25,"best_value",14,93,23,79,25,24,93,"低","低",100],["内华达山脉窖藏小麦",38,"hidden_gem",67,86,78,48,35,38,90,"低","低",100]]
+
+{"id":"case-5","name":"新手送礼","expectation":"稳妥首选应考虑品牌认知和送礼适配，而非只追求稀有。","input":{"budget":{"max":800,"currency":"CNY"},"people":"2-4","food":[],"purpose":"gift","experience_level":"beginner","taste_preference":["清爽"],"mode":"normal","scene":{"occasion":"gift","people":"2-4","atmosphere":"formal"}}}
+["case-5",44,1,["獭祭二割三分纯米大吟酿",700,"safe_choice",42,82,79,79,75,70,65,"低","中",100],["云雾之湾霞多丽",350,"best_value",49,86,76,76,71,70,65,"低","中",100],["云雾之湾Te Koko",650,"hidden_gem",67,82,86,76,74,70,65,"低","中",100]]
+
+{"id":"case-6","name":"资深用户独饮探索","expectation":"不能推荐已喝过的酒，宝藏酒要与偏好相关。","input":{"budget":{"max":300,"currency":"CNY"},"people":"1","food":[],"purpose":"exploration","experience_level":"expert","taste_preference":["浓郁","咖啡"],"mode":"discovery","scene":{"occasion":"solo","people":"1","atmosphere":"exploration"},"preferred_categories":["beer"],"allow_cross_category":false,"favorite_drinks":["健力士黑啤"],"drinking_history":["beer-guinness"]}}
+["case-6",113,11,["青岛黑啤",20,"safe_choice",30,84,50,92,35,38,58,"中","低",95],["京A黑丝绒燕麦香草世涛",36,"best_value",60,88,84,65,35,38,58,"中","低",100],["常陆野猫头鹰浓缩咖啡世涛",45,"hidden_gem",69,85,88,55,35,38,58,"中","低",100]]
+
+{"id":"case-7","name":"八人百元内聚会","expectation":"必须考虑数量、预计总价，不能超过总预算。","input":{"budget":{"max":100,"currency":"CNY"},"people":"8+","food":[],"purpose":"easy_drinking","experience_level":"beginner","taste_preference":["清爽"],"mode":"normal","scene":{"occasion":"party","people":"8+","atmosphere":"casual","timing":"party"},"total_budget":100,"budget_type":"total","preferred_categories":["beer"]}}
+["case-7",16,0,["哈尔滨醇爽啤酒",12.78,"safe_choice",12,94,25,90,25,24,93,"低","低",100],["崂山清爽啤酒",20.25,"best_value",14,93,23,79,25,24,93,"低","低",100]]
+
+{"id":"case-8","name":"千元商务场景","expectation":"稳妥首选应优先场景适配与稳妥认知，而非单纯性价比。","input":{"budget":{"max":1000,"currency":"CNY"},"people":"5-8","food":[],"purpose":"impressive","experience_level":"intermediate","taste_preference":["醇厚"],"mode":"normal","scene":{"occasion":"business","people":"5-8","atmosphere":"formal","timing":"dinner"}}}
+["case-8",23,0,["汾酒青花20",500,"safe_choice",30,92,63,92,73,90,37,"低","高",0],["格兰多纳12年",500,"best_value",64,94,88,62,73,78,58,"低","高",0]]
+
+{"id":"case-9","name":"IPA 爱好者寻宝","expectation":"宝藏酒应未喝过、风味相关、价格合理。","input":{"budget":{"max":50,"currency":"CNY"},"people":"1","food":[],"purpose":"exploration","experience_level":"expert","taste_preference":["酒花","苦味"],"mode":"discovery","scene":{"occasion":"solo","people":"1","atmosphere":"exploration"},"preferred_categories":["beer"],"drinking_history":["beer-goose-ipa"],"favorite_drinks":["鹅岛 IPA"]}}
+["case-9",106,7,["京A飞拳IPA",32,"safe_choice",49,90,78,65,35,38,52,"高","低",100],["内华达山脉淡色艾尔",35,"best_value",48,91,72,48,35,38,52,"高","低",95],["布鲁克林Fonio Rising淡色艾尔",45,"hidden_gem",77,80,84,55,35,38,52,"高","低",95]]
+
+{"id":"case-10","name":"给领导送礼","expectation":"稳妥首选要强调品牌认知和体面。","input":{"budget":{"max":800,"currency":"CNY"},"people":"2-4","food":[],"purpose":"gift","experience_level":"beginner","taste_preference":["清爽"],"mode":"normal","scene":{"occasion":"gift","people":"2-4","atmosphere":"formal"},"recipient":{"relationship":"leader","experience_level":"intermediate"},"priority":["brand","impressive"]}}
+["case-10",44,1,["獭祭二割三分纯米大吟酿",700,"safe_choice",42,82,79,79,75,70,65,"低","中",100],["云雾之湾霞多丽",350,"best_value",49,86,76,76,71,70,65,"低","中",100],["云雾之湾Te Koko",650,"hidden_gem",67,82,86,76,74,70,65,"低","中",100]]
+
+{"id":"case-11","name":"烟熏复杂风味独饮","expectation":"可探索但必须符合风味偏好。","input":{"budget":{"max":500,"currency":"CNY"},"people":"1","food":[],"purpose":"exploration","experience_level":"expert","taste_preference":["复杂","橡木"],"mode":"discovery","scene":{"occasion":"solo","people":"1","atmosphere":"exploration"},"preferred_categories":["whisky"],"allow_cross_category":false}}
+["case-11",22,7,["尊尼获加黑牌12年",260,"safe_choice",16,91,47,95,42,42,58,"低","高",100],["格兰多纳12年",500,"best_value",64,94,88,62,73,78,58,"低","高",100],["格兰菲迪实验系列XX",500,"hidden_gem",70,88,87,86,73,78,58,"低","高",100]]
+
+{"id":"case-12","name":"新手朋友聚会","expectation":"不能推荐过苦、过烈或极端风味。","input":{"budget":{"max":200,"currency":"CNY"},"people":"5-8","food":[],"purpose":"easy_drinking","experience_level":"beginner","taste_preference":["清爽"],"mode":"normal","scene":{"occasion":"party","people":"5-8","atmosphere":"casual"}}}
+["case-12",134,12,["哈尔滨醇爽啤酒",1.42,"safe_choice",12,94,25,90,25,24,93,"低","低",100],["崂山清爽啤酒",2.25,"best_value",14,93,23,79,25,24,93,"低","低",100],["内华达山脉窖藏小麦",38,"hidden_gem",67,86,78,48,35,38,90,"低","低",100]]
+
+======== 19 条额外自然语言口径复核（与旧 19 场景独立） ========
+{"q":"我想喝贵一点的啤酒","price":"step_up","budget":{"max":0,"currency":"CNY"},"basis":"per_item","unitTarget":false,"soft":[],"hard":[],"exclude":[],"cat":["啤酒"],"remaining":37,"results":[{"name":"常陆野猫头鹰白啤","id":"hitachino-white","category":"啤酒","ref":[25,40],"units":1,"total":40,"role":"safe_choice","tags":["清爽","麦香","果香","柑橘","芫荽"]},{"name":"杜邦赛松","id":"dupont-saison","category":"啤酒","ref":[25,40],"units":1,"total":40,"role":"best_value","tags":["果香","酵母","香料"]},{"name":"施伦克拉烟熏博克","id":"schlenkerla-urbock","category":"啤酒","ref":[28,45],"units":1,"total":45,"role":"hidden_gem","tags":["烟熏","木桶","浓郁"]}],"assistant":["hitachino-white","dupont-saison","schlenkerla-urbock"],"match":true,"elimination":[["品类不符或已排除",104],["超出该品类价格分布",77]],"order":"按角色依次选择，已选 ID 不再入选。","window":[["啤酒",38,45]]}
+
+{"q":"我想喝贵的啤酒","price":"premium","budget":{"max":0,"currency":"CNY"},"basis":"per_item","unitTarget":false,"soft":[],"hard":[],"exclude":[],"cat":["啤酒"],"remaining":23,"results":[{"name":"布鲁克林Black Ops桶陈世涛","id":"brooklyn-blackops","category":"啤酒","ref":[150,250],"units":1,"total":250,"role":"scene_match","tags":["烘烤","咖啡","醇厚"]},{"name":"内华达山脉桶陈独角鲸","id":"sierra-narwhal-ba","category":"啤酒","ref":[120,200],"units":1,"total":200,"role":"scene_match","tags":["烘烤","咖啡","醇厚"]},{"name":"内华达山脉龙舌兰桶Otra Vez","id":"sierra-otra-vez","category":"啤酒","ref":[100,180],"units":1,"total":180,"role":"scene_match","tags":["酸味","果香","木桶"]}],"assistant":["brooklyn-blackops","sierra-narwhal-ba","sierra-otra-vez"],"match":true,"elimination":[["品类不符或已排除",104],["超出该品类价格分布",91]],"order":"按同品类价格分位 65%、口味 20%、场景 10%、编辑指标 5% 综合排序","window":[["啤酒",45,250]]}
+
+{"q":"我要最贵的啤酒","price":"most_expensive","budget":{"max":0,"currency":"CNY"},"basis":"per_item","unitTarget":false,"soft":[],"hard":[],"exclude":[],"cat":["啤酒"],"remaining":114,"results":[{"name":"布鲁克林Black Ops桶陈世涛","id":"brooklyn-blackops","category":"啤酒","ref":[150,250],"units":1,"total":250,"role":"scene_match","tags":["烘烤","咖啡","醇厚"]},{"name":"内华达山脉桶陈独角鲸","id":"sierra-narwhal-ba","category":"啤酒","ref":[120,200],"units":1,"total":200,"role":"scene_match","tags":["烘烤","咖啡","醇厚"]},{"name":"内华达山脉龙舌兰桶Otra Vez","id":"sierra-otra-vez","category":"啤酒","ref":[100,180],"units":1,"total":180,"role":"scene_match","tags":["酸味","果香","木桶"]}],"assistant":["brooklyn-blackops","sierra-narwhal-ba","sierra-otra-vez"],"match":true,"elimination":[["品类不符或已排除",104]],"order":"按单品参考价上限降序，同价按下限、综合分、ID","window":[]}
+
+{"q":"我要最贵的威士忌","price":"most_expensive","budget":{"max":0,"currency":"CNY"},"basis":"per_item","unitTarget":false,"soft":[],"hard":[],"exclude":[],"cat":["威士忌"],"remaining":43,"results":[{"name":"格兰威特21年","id":"glenlivet-21","category":"威士忌","ref":[1600,2200],"units":1,"total":2200,"role":"scene_match","tags":["木桶","香草","复杂","果干","甜润","巧克力"]},{"name":"山崎12年","id":"yamazaki-12","category":"威士忌","ref":[1400,2000],"units":1,"total":2000,"role":"scene_match","tags":["木桶","香草","复杂","果香"]},{"name":"白州12年","id":"hakushu-12","category":"威士忌","ref":[1300,1900],"units":1,"total":1900,"role":"scene_match","tags":["烟熏","木桶","香草","复杂","果香"]}],"assistant":["glenlivet-21","yamazaki-12","hakushu-12"],"match":true,"elimination":[["品类不符或已排除",175]],"order":"按单品参考价上限降序，同价按下限、综合分、ID","window":[]}
+
+{"q":"预算9999，要贵的威士忌","price":"premium","budget":{"max":9999,"currency":"CNY"},"basis":"per_item","unitTarget":false,"soft":[],"hard":[],"exclude":[],"cat":["威士忌"],"remaining":6,"results":[{"name":"格兰威特21年","id":"glenlivet-21","category":"威士忌","ref":[1600,2200],"units":1,"total":2200,"role":"scene_match","tags":["木桶","香草","复杂","果干","甜润","巧克力"]},{"name":"山崎12年","id":"yamazaki-12","category":"威士忌","ref":[1400,2000],"units":1,"total":2000,"role":"scene_match","tags":["木桶","香草","复杂","果香"]},{"name":"白州12年","id":"hakushu-12","category":"威士忌","ref":[1300,1900],"units":1,"total":1900,"role":"scene_match","tags":["烟熏","木桶","香草","复杂","果香"]}],"assistant":["glenlivet-21","yamazaki-12","hakushu-12"],"match":true,"elimination":[["品类不符或已排除",175],["超出该品类价格分布",37]],"order":"按同品类价格分位 65%、口味 20%、场景 10%、编辑指标 5% 综合排序","window":[["威士忌",1550,2200]]}
+
+{"q":"我想喝高端威士忌","price":"high_end","budget":{"max":0,"currency":"CNY"},"basis":"per_item","unitTarget":false,"soft":[],"hard":[],"exclude":[],"cat":["威士忌"],"remaining":4,"results":[{"name":"格兰威特21年","id":"glenlivet-21","category":"威士忌","ref":[1600,2200],"units":1,"total":2200,"role":"scene_match","tags":["木桶","香草","复杂","果干","甜润","巧克力"]},{"name":"山崎12年","id":"yamazaki-12","category":"威士忌","ref":[1400,2000],"units":1,"total":2000,"role":"scene_match","tags":["木桶","香草","复杂","果香"]},{"name":"白州12年","id":"hakushu-12","category":"威士忌","ref":[1300,1900],"units":1,"total":1900,"role":"scene_match","tags":["烟熏","木桶","香草","复杂","果香"]}],"assistant":["glenlivet-21","yamazaki-12","hakushu-12"],"match":true,"elimination":[["品类不符或已排除",175],["超出该品类价格分布",39]],"order":"按同品类价格分位 65%、口味 20%、场景 10%、编辑指标 5% 综合排序","window":[["威士忌",1800,2200]]}
+
+{"q":"想找顶级威士忌","price":"top","budget":{"max":0,"currency":"CNY"},"basis":"per_item","unitTarget":false,"soft":[],"hard":[],"exclude":[],"cat":["威士忌"],"remaining":3,"results":[{"name":"格兰威特21年","id":"glenlivet-21","category":"威士忌","ref":[1600,2200],"units":1,"total":2200,"role":"scene_match","tags":["木桶","香草","复杂","果干","甜润","巧克力"]},{"name":"山崎12年","id":"yamazaki-12","category":"威士忌","ref":[1400,2000],"units":1,"total":2000,"role":"scene_match","tags":["木桶","香草","复杂","果香"]},{"name":"白州12年","id":"hakushu-12","category":"威士忌","ref":[1300,1900],"units":1,"total":1900,"role":"scene_match","tags":["烟熏","木桶","香草","复杂","果香"]}],"assistant":["glenlivet-21","yamazaki-12","hakushu-12"],"match":true,"elimination":[["品类不符或已排除",175],["超出该品类价格分布",40]],"order":"按同品类价格分位 65%、口味 20%、场景 10%、编辑指标 5% 综合排序","window":[["威士忌",1900,2200]]}
+
+{"q":"性价比高的威士忌","price":"value","budget":{"max":0,"currency":"CNY"},"basis":"per_item","unitTarget":false,"soft":[],"hard":[],"exclude":[],"cat":["威士忌"],"remaining":43,"results":[{"name":"格兰多纳12年","id":"whisky-glendronach-12","category":"威士忌","ref":[420,500],"units":1,"total":500,"role":"best_value","tags":["木桶","香草","复杂","果干","甜润","巧克力"]},{"name":"百龄坛特醇","id":"ballantines-finest","category":"威士忌","ref":[120,138],"units":1,"total":138,"role":"safe_choice","tags":["麦香","烟熏"]},{"name":"亚伯乐A'bunadh雪莉原酒","id":"aberlour-abunadh","category":"威士忌","ref":[650,900],"units":1,"total":900,"role":"hidden_gem","tags":["木桶","香草","复杂","果干","甜润","巧克力"]}],"assistant":["whisky-glendronach-12","ballantines-finest","aberlour-abunadh"],"match":true,"elimination":[["品类不符或已排除",175]],"order":"按角色依次选择，已选 ID 不再入选。","window":[]}
+
+{"q":"我喜欢花香味，除了白酒都可以。","price":"neutral","budget":{"max":0,"currency":"CNY"},"basis":"per_item","unitTarget":false,"soft":["花香"],"hard":[],"exclude":[],"excludedCat":["白酒"],"remaining":192,"results":[{"name":"百加得高级白朗姆酒","id":"bacardi-superior","category":"洋酒","ref":[85,95],"units":1,"total":95,"role":"safe_choice","tags":["杏子","花香","热带水果"]},{"name":"孟买蓝宝石金酒","id":"bombay-sapphire","category":"洋酒","ref":[125,150],"units":1,"total":150,"role":"best_value","tags":["柠檬","花香","甘草","茴香"]},{"name":"美雅士黑朗姆酒","id":"myers-dark","category":"洋酒","ref":[90,125],"units":1,"total":125,"role":"scene_match","tags":["糖蜜","蜂蜜","花香"]}],"assistant":["bacardi-superior","bombay-sapphire","myers-dark"],"match":true,"elimination":[["品类不符或已排除",21],["调酒辅料仅在明确指定时推荐",5]],"order":"优先匹配口味，再考虑品类多样性。按角色依次选择，已选 ID 不再入选。","window":[]}
+
+{"q":"我想找花香明显的威士忌。","price":"neutral","budget":{"max":0,"currency":"CNY"},"basis":"per_item","unitTarget":false,"soft":["花香"],"hard":[],"exclude":[],"cat":["威士忌"],"remaining":43,"results":[{"name":"百龄坛特醇","id":"ballantines-finest","category":"威士忌","ref":[120,138],"units":1,"total":138,"role":"safe_choice","tags":["麦香","烟熏"]},{"name":"格兰多纳12年","id":"whisky-glendronach-12","category":"威士忌","ref":[420,500],"units":1,"total":500,"role":"best_value","tags":["木桶","香草","复杂","果干","甜润","巧克力"]}],"assistant":["ballantines-finest","whisky-glendronach-12"],"match":true,"elimination":[["品类不符或已排除",175]],"order":"按角色依次选择，已选 ID 不再入选。","window":[]}
+
+{"q":"我只要花香味的酒。","price":"neutral","budget":{"max":0,"currency":"CNY"},"basis":"per_item","unitTarget":false,"soft":["花香"],"hard":["花香"],"exclude":[],"remaining":3,"results":[{"name":"百加得高级白朗姆酒","id":"bacardi-superior","category":"洋酒","ref":[85,95],"units":1,"total":95,"role":"safe_choice","tags":["杏子","花香","热带水果"]},{"name":"孟买蓝宝石金酒","id":"bombay-sapphire","category":"洋酒","ref":[125,150],"units":1,"total":150,"role":"best_value","tags":["柠檬","花香","甘草","茴香"]},{"name":"美雅士黑朗姆酒","id":"myers-dark","category":"洋酒","ref":[90,125],"units":1,"total":125,"role":"scene_match","tags":["糖蜜","蜂蜜","花香"]}],"assistant":["bacardi-superior","bombay-sapphire","myers-dark"],"match":true,"elimination":[["口味或酒精感不符",214],["调酒辅料仅在明确指定时推荐",1]],"order":"优先匹配口味，再考虑品类多样性。按角色依次选择，已选 ID 不再入选。","window":[]}
+
+{"q":"必须有花香的酒","price":"neutral","budget":{"max":0,"currency":"CNY"},"basis":"per_item","unitTarget":false,"soft":["花香"],"hard":["花香"],"exclude":[],"remaining":3,"results":[{"name":"百加得高级白朗姆酒","id":"bacardi-superior","category":"洋酒","ref":[85,95],"units":1,"total":95,"role":"safe_choice","tags":["杏子","花香","热带水果"]},{"name":"孟买蓝宝石金酒","id":"bombay-sapphire","category":"洋酒","ref":[125,150],"units":1,"total":150,"role":"best_value","tags":["柠檬","花香","甘草","茴香"]},{"name":"美雅士黑朗姆酒","id":"myers-dark","category":"洋酒","ref":[90,125],"units":1,"total":125,"role":"scene_match","tags":["糖蜜","蜂蜜","花香"]}],"assistant":["bacardi-superior","bombay-sapphire","myers-dark"],"match":true,"elimination":[["口味或酒精感不符",214],["调酒辅料仅在明确指定时推荐",1]],"order":"优先匹配口味，再考虑品类多样性。按角色依次选择，已选 ID 不再入选。","window":[]}
+
+{"q":"只要花香的威士忌","price":"neutral","budget":{"max":0,"currency":"CNY"},"basis":"per_item","unitTarget":false,"soft":["花香"],"hard":["花香"],"exclude":[],"cat":["威士忌"],"remaining":0,"results":[],"assistant":[],"match":true,"elimination":[["品类不符或已排除",175],["口味或酒精感不符",43]],"order":"按角色依次选择，已选 ID 不再入选。","window":[]}
+
+{"q":"我喜欢果香，但不要太甜。","price":"neutral","budget":{"max":0,"currency":"CNY"},"basis":"per_item","unitTarget":false,"soft":["果香"],"hard":[],"exclude":["甜"],"remaining":204,"results":[{"name":"福佳白啤","id":"beer-hoegaarden","category":"啤酒","ref":[15,22],"units":1,"total":22,"role":"safe_choice","tags":["柑橘","芫荽","果香","麦香"]},{"name":"格兰多纳12年","id":"whisky-glendronach-12","category":"威士忌","ref":[420,500],"units":1,"total":500,"role":"best_value","tags":["木桶","香草","复杂","果干","甜润","巧克力"]},{"name":"亨利爵士Orbium金酒","id":"hendricks-orbium","category":"洋酒","ref":[350,480],"units":1,"total":480,"role":"hidden_gem","tags":["杜松","草本","柑橘"]}],"assistant":["beer-hoegaarden","whisky-glendronach-12","hendricks-orbium"],"match":true,"elimination":[["口味或酒精感不符",12],["调酒辅料仅在明确指定时推荐",2]],"order":"优先匹配口味，再考虑品类多样性。按角色依次选择，已选 ID 不再入选。","window":[]}
+
+{"q":"不喜欢烟熏味，其他都可以。","price":"neutral","budget":{"max":0,"currency":"CNY"},"basis":"per_item","unitTarget":false,"soft":[],"hard":[],"exclude":["烟熏"],"cat":[],"remaining":192,"results":[{"name":"哈尔滨醇爽啤酒","id":"beer-harbin-chunshuang","category":"啤酒","ref":[1.24,1.42],"units":1,"total":1.42,"role":"safe_choice","tags":["麦香","清爽","顺滑"]},{"name":"汾酒黄盖玻汾53度","id":"fenjiu-bofen","category":"白酒","ref":[45,65],"units":1,"total":65,"role":"best_value","tags":["清香型","粮香","烈感"]},{"name":"亚伯乐A'bunadh雪莉原酒","id":"aberlour-abunadh","category":"威士忌","ref":[650,900],"units":1,"total":900,"role":"hidden_gem","tags":["木桶","香草","复杂","果干","甜润","巧克力"]}],"assistant":["beer-harbin-chunshuang","fenjiu-bofen","aberlour-abunadh"],"match":true,"elimination":[["口味或酒精感不符",21],["调酒辅料仅在明确指定时推荐",5]],"order":"优先匹配口味，再考虑品类多样性。按角色依次选择，已选 ID 不再入选。","window":[]}
+
+{"q":"上限300，买两瓶。","price":"neutral","budget":{"max":300,"currency":"CNY"},"basis":"total","unitTarget":false,"qty":2,"soft":[],"hard":[],"exclude":[],"remaining":123,"results":[{"name":"绝对伏特加原味","id":"absolut-original","category":"洋酒","ref":[90,150],"units":2,"total":300,"role":"safe_choice","tags":["清净","烈感"]},{"name":"汾酒黄盖玻汾53度","id":"fenjiu-bofen","category":"白酒","ref":[45,65],"units":2,"total":130,"role":"best_value","tags":["清香型","粮香","烈感"]},{"name":"杜邦美好祝愿","id":"dupont-bons","category":"啤酒","ref":[45,75],"units":2,"total":150,"role":"hidden_gem","tags":["果香","酵母","香料"]}],"assistant":["absolut-original","fenjiu-bofen","dupont-bons"],"match":true,"elimination":[["调酒辅料仅在明确指定时推荐",5],["超出金额范围",90]],"order":"合计不超上限，优先预算适配、编辑指标与单品报价依据。达到上限的 45% 后不再加价加分。优先匹配口味，再考虑品类多样性。按角色依次选择，已选 ID 不再入选。","window":[]}
+
+{"q":"单瓶上限300，买两瓶","price":"neutral","budget":{"max":300,"currency":"CNY"},"basis":"per_item","unitTarget":false,"qty":2,"soft":[],"hard":[],"exclude":[],"remaining":148,"results":[{"name":"尊尼获加黑牌12年","id":"walker-black","category":"威士忌","ref":[180,260],"units":2,"total":520,"role":"safe_choice","tags":["烟熏","木桶","香草","复杂"]},{"name":"老白汾10","id":"fenjiu-laobai10","category":"白酒","ref":[130,190],"units":2,"total":380,"role":"best_value","tags":["清香型","粮香","烈感"]},{"name":"阿雷特银龙舌兰酒","id":"arette-blanco","category":"洋酒","ref":[215,250],"units":2,"total":500,"role":"hidden_gem","tags":["龙舌兰","胡椒","草本","果香"]}],"assistant":["walker-black","fenjiu-laobai10","arette-blanco"],"match":true,"elimination":[["调酒辅料仅在明确指定时推荐",5],["超出金额范围",65]],"order":"单品不超上限，优先预算适配、编辑指标与单品报价依据。达到上限的 45% 后不再加价加分。优先匹配口味，再考虑品类多样性。按角色依次选择，已选 ID 不再入选。","window":[]}
+
+{"q":"每瓶200左右，不用太贵。","price":"economical","budget":{"max":200,"currency":"CNY"},"basis":"per_item","target":200,"unitTarget":true,"soft":[],"hard":[],"exclude":[],"remaining":15,"results":[{"name":"斯托利金牌伏特加","id":"stoli-gold","category":"洋酒","ref":[185,185],"units":1,"total":185,"role":"safe_choice","tags":["茴香","香草","奶油"]},{"name":"老白汾10","id":"fenjiu-laobai10","category":"白酒","ref":[130,190],"units":1,"total":190,"role":"best_value","tags":["清香型","粮香","烈感"]},{"name":"尊美醇原味","id":"jameson-original","category":"威士忌","ref":[120,190],"units":1,"total":190,"role":"scene_match","tags":["木桶","香草","复杂"]}],"assistant":["stoli-gold","fenjiu-laobai10","jameson-original"],"match":true,"elimination":[["调酒辅料仅在明确指定时推荐",5],["超出金额范围",78],["参考价偏离目标金额",120]],"order":"优先匹配口味，再考虑品类多样性。按角色依次选择，已选 ID 不再入选。","window":[]}
+
+{"q":"总预算300，买两瓶，每瓶120左右","price":"neutral","budget":{"max":300,"currency":"CNY"},"basis":"total","target":120,"unitTarget":true,"qty":2,"soft":[],"hard":[],"exclude":[],"remaining":8,"results":[{"name":"添加利伦敦干金酒","id":"tanqueray-london-dry","category":"洋酒","ref":[110,125],"units":2,"total":250,"role":"safe_choice","tags":["杜松","芫荽籽","草本"]},{"name":"百龄坛特醇","id":"ballantines-finest","category":"威士忌","ref":[120,138],"units":2,"total":276,"role":"best_value","tags":["麦香","烟熏"]},{"name":"汾酒乳玻","id":"fenjiu-rubo","category":"白酒","ref":[70,110],"units":2,"total":220,"role":"scene_match","tags":["清香型","粮香","烈感"]}],"assistant":["tanqueray-london-dry","ballantines-finest","fenjiu-rubo"],"match":true,"elimination":[["调酒辅料仅在明确指定时推荐",5],["超出金额范围",90],["参考价偏离目标金额",115]],"order":"优先匹配口味，再考虑品类多样性。按角色依次选择，已选 ID 不再入选。","window":[]}
+
+======== 折算酒款 15 项 16 个报价 ========
+山城清爽型啤酒 / 2 / 2.33 / 折算单罐参考价 · 什么值得买商品百科 · 330 mL × 24听 ¥48–55.8
+崂山清爽啤酒 / 1.71 / 2.25 / 折算单罐参考价 · 什么值得买商品百科 · 330 mL × 20听 ¥34.11–45
+漓泉1998特酿啤酒 / 5.82 / 7.42 / 折算单瓶参考价 · 什么值得买商品百科 · 500 mL × 12瓶 ¥69.83–89
+燕京U8优爽小度特酿 / 5.08 / 7.08 / 折算单瓶参考价 · 什么值得买商品百科 · 500 mL × 12瓶 ¥61–85
+燕京原浆白啤 / 7.58 / 7.83 / 折算单罐参考价 · 京东消费决策中心 · 500 mL × 12罐 ¥91–94
+乌苏天山白啤 / 3.25 / 3.49 / 折算单罐参考价 · 京东消费决策中心 · 330 mL × 12罐 ¥39–41.9
+乌苏大红乌苏 / 4.17 / 6.58 / 折算单瓶参考价 · 京东消费决策中心 · 620 mL × 12瓶 ¥50–79
+雪花经典老雪 / 7.2 / 9.08 / 折算单罐参考价 · 京东消费决策中心 · 500 mL × 12听 ¥86.4–109
+雪花麦香啤酒 / 2.4 / 2.5 / 折算单罐参考价 · 京东消费决策中心 · 500 mL × 24罐 ¥57.7–59.9
+珠江97纯生啤酒 / 2.91 / 3.88 / 折算单罐参考价 · 什么值得买商品百科 · 500 mL × 12罐 ¥34.9–46.59
+哈尔滨醇爽啤酒 / 1.24 / 1.42 / 折算单罐参考价 · 京东消费决策中心 · 330 mL × 24罐 ¥29.7–34.09
+雪花晶粹啤酒 / 1.65 / 2.2 / 折算单罐参考价 · 京东消费决策中心 · 330 mL × 6听 ¥9.9–13.2
+燕京特制10度白听 / 2 / 2.29 / 折算单罐参考价 · 京东消费决策中心 · 330 mL × 24听 ¥48–55
+益生德国风味黑啤 / 2.03 / 2.21 / 折算单罐参考价 · 京东消费决策中心 · 500 mL × 9罐 ¥19.9 · 500 mL × 6听 ¥12.2
+金星冰糖葫芦中式精酿 / 13.17 / 14.67 / 折算单罐参考价 · 什么值得买商品百科 · 1000 mL × 6罐 ¥79–88
+
+======== 手工浏览器验收摘要 ========
+本地 next start。关闭记忆，首页输入、直接 /ai、/assistant 三者展示常陆野猫头鹰白啤 ¥25–40，杜邦赛松 ¥25–40，施伦克拉烟熏博克 ¥28–45。首次酒友页面请求显示服务暂不可用，开启新对话成功。模板修正后 /assistant 在开发版复测成功，显示 DeepSeek 实时生成、deepseek-flash。
+/ai 预算9999 查得格兰威特21年、山崎12年、白州12年。只要花香的威士忌 0 款并提示无匹配。上限300，买两瓶，卡片合计分别为 ¥300、¥130、¥150。测试后将本机偏好开关恢复到原状态。
+手机宽度模拟，依次为 innerWidth/clientWidth/scrollWidth。首页、/ai 两瓶结果、/assistant 含实时卡片、/wine/beer-harbin-chunshuang 均为 390/375/375、393/378/378、430/415/415，无整页横向溢出。并非手机真机测试。
+哈尔滨醇爽啤酒详情可见 ¥1.24–1.42 折算单罐参考价，京东消费决策中心，原包装 330 mL × 24罐 ¥29.7–34.09，非单卖提示。点击淘宝，搜索框为哈尔滨醇爽啤酒并有登录提示。京东进入京东验证，未完成验证，未验证原生应用。
+/dev/nlp-playground 生产版 404，开发版 200。单句原句啤酒初始 218、合格 37、展示 3，顺序与其他三入口相同。高价威士忌初始 218、合格 6、展示 3，展开已看到 6 项打分、淘汰项和价格。运行全部按钮返回“批量回归 · 69 / 69 符合预期”。

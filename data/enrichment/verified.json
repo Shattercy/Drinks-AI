@@ -1,0 +1,3669 @@
+{
+  "beer-tsingtao-1903": {
+    "name": "青岛经典1903",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S101",
+      "tags": [
+        "麦香"
+      ],
+      "specialFeatures": "经典 1903 的识别线索是麦香，可和同厂强调酒花苦味的皮尔森对比"
+    },
+    "review": {
+      "reason": "品牌目录仅确认名称，需核对国内 330 毫升瓶罐标签和产线",
+      "source": "S102"
+    }
+  },
+  "tsingtao-pure": {
+    "name": "青岛纯生",
+    "volume_ml": 330,
+    "review": {
+      "reason": "品牌目录仅确认名称，需核对国内 330 毫升瓶罐标签和产线",
+      "source": "S102"
+    }
+  },
+  "tsingtao-augerta": {
+    "name": "青岛奥古特",
+    "volume_ml": 330,
+    "review": {
+      "reason": "品牌目录仅确认名称，需核对国内 330 毫升瓶罐标签和产线",
+      "source": "S102"
+    }
+  },
+  "tsingtao-hongyun": {
+    "name": "青岛鸿运当头",
+    "volume_ml": 330,
+    "review": {
+      "reason": "品牌目录仅确认名称，需核对国内 330 毫升瓶罐标签和产线",
+      "source": "S102"
+    }
+  },
+  "tsingtao-white": {
+    "name": "青岛白啤",
+    "volume_ml": 330,
+    "review": {
+      "reason": "品牌目录仅确认名称，需核对国内 330 毫升瓶罐标签和产线",
+      "source": "S102"
+    }
+  },
+  "tsingtao-black": {
+    "name": "青岛黑啤",
+    "volume_ml": 330,
+    "review": {
+      "reason": "品牌目录仅确认名称，需核对国内 330 毫升瓶罐标签和产线",
+      "source": "S102"
+    }
+  },
+  "tsingtao-pi-erte": {
+    "name": "青岛皮尔特",
+    "volume_ml": 330,
+    "review": {
+      "reason": "品牌目录仅确认名称，需核对国内 330 毫升瓶罐标签和产线",
+      "source": "S102"
+    }
+  },
+  "tsingtao-ipa": {
+    "name": "青岛IPA",
+    "volume_ml": 330,
+    "review": {
+      "reason": "品牌目录仅确认名称，需核对国内 330 毫升瓶罐标签和产线",
+      "source": "S102"
+    }
+  },
+  "tsingtao-pilsner": {
+    "name": "青岛皮尔森",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S101",
+      "tags": [
+        "回甘"
+      ],
+      "specialFeatures": "青岛皮尔森的对照点是先有苦味、随后回甘"
+    },
+    "review": {
+      "reason": "品牌目录仅确认名称，需核对国内 330 毫升瓶罐标签和产线",
+      "source": "S102"
+    }
+  },
+  "weihen-wheat": {
+    "name": "维森酵母小麦",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 5.4,
+      "market": "德国",
+      "variant": "Hefeweissbier",
+      "scope": "装瓶版",
+      "source": "S001",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S001",
+      "tags": [
+        "香蕉",
+        "丁香",
+        "麦芽"
+      ],
+      "specialFeatures": "用这款认识德式小麦的香蕉和丁香气息",
+      "aroma": "香蕉、丁香",
+      "palate": "麦芽调与果香交织",
+      "ibu": 14
+    }
+  },
+  "weihen-dark-wheat": {
+    "name": "维森深色小麦",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 5.3,
+      "market": "德国",
+      "variant": "Hefeweissbier Dunkel",
+      "scope": "装瓶版",
+      "source": "S002",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S002",
+      "tags": [
+        "焦糖",
+        "小麦"
+      ],
+      "specialFeatures": "同系列深色版可留意麦芽的焦糖调",
+      "palate": "焦糖和绒滑的质感",
+      "body": "饱满",
+      "ibu": 14
+    }
+  },
+  "weihen-light": {
+    "name": "维森轻型小麦",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 2.6,
+      "market": "德国",
+      "variant": "Leichtes Weizen",
+      "scope": "装瓶版",
+      "source": "S003",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S003",
+      "tags": [
+        "麦芽",
+        "小麦"
+      ],
+      "specialFeatures": "轻型版仍保留小麦啤酒细致的麦芽味，可以和原味对照",
+      "ibu": 14
+    }
+  },
+  "weihen-wheat-zero": {
+    "name": "维森无醇小麦",
+    "volume_ml": 500,
+    "tasting": {
+      "source": "S103",
+      "tags": [
+        "丁香",
+        "小麦"
+      ],
+      "specialFeatures": "酒厂标示低于 0.5% vol，无法确定精确值。无醇小麦仍能闻到丁香调",
+      "ibu": 14
+    },
+    "review": {
+      "reason": "酒厂仅标示低于 0.5% vol，不能转换为精确值",
+      "source": "S103"
+    }
+  },
+  "weihen-kristall": {
+    "name": "维森水晶小麦",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 5.4,
+      "market": "德国",
+      "variant": "Kristallweissbier",
+      "scope": "装瓶版",
+      "source": "S004",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S004",
+      "tags": [
+        "柑橘",
+        "香蕉"
+      ],
+      "specialFeatures": "水晶小麦的看点是清亮外观和细密气泡",
+      "aroma": "柑橘和香蕉",
+      "ibu": 16
+    }
+  },
+  "weihen-vitus": {
+    "name": "维森维图斯小麦博克",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 7.7,
+      "market": "德国",
+      "variant": "Vitus",
+      "scope": "装瓶版",
+      "source": "S005",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S005",
+      "tags": [
+        "丁香",
+        "香蕉",
+        "小麦"
+      ],
+      "specialFeatures": "维图斯的细泡和饱满感同时出现",
+      "palate": "丁香突出，伴随淡香蕉味",
+      "body": "饱满",
+      "ibu": 17
+    }
+  },
+  "weihen-original": {
+    "name": "维森原味赫勒斯",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 5.1,
+      "market": "德国",
+      "variant": "Original Helles",
+      "scope": "装瓶版",
+      "source": "S006",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S006",
+      "tags": [
+        "麦芽"
+      ],
+      "specialFeatures": "这款浅色拉格的香气细致，适合拿来和同厂皮尔森比较酒花苦度",
+      "ibu": 21
+    }
+  },
+  "weihen-original-zero": {
+    "name": "维森无醇赫勒斯",
+    "volume_ml": 500,
+    "tasting": {
+      "source": "S104",
+      "specialFeatures": "酒厂标为低于 0.5% vol 的浅色拉格，未给精确度数，与无醇小麦是两款酒"
+    },
+    "review": {
+      "reason": "酒厂仅标示低于 0.5% vol，不能转换为精确值",
+      "source": "S104"
+    }
+  },
+  "weihen-pils": {
+    "name": "维森皮尔森",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 5.1,
+      "market": "德国",
+      "variant": "Pils",
+      "scope": "装瓶版",
+      "source": "S007",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S007",
+      "tags": [
+        "酒花",
+        "麦芽"
+      ],
+      "specialFeatures": "皮尔森可从酒花香入手，再比较与赫勒斯的苦度差别",
+      "aroma": "偏花朵调的酒花气息",
+      "ibu": 30
+    }
+  },
+  "weihen-tradition": {
+    "name": "维森传统深色拉格",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 5.2,
+      "market": "德国",
+      "variant": "Tradition Bayrisch Dunkel",
+      "scope": "装瓶版",
+      "source": "S008",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S008",
+      "tags": [
+        "焦糖",
+        "红果"
+      ],
+      "specialFeatures": "深色拉格可以比较焦糖调与收尾的苦味",
+      "palate": "焦糖和红色水果",
+      "finish": "略带苦味",
+      "ibu": 24
+    }
+  },
+  "weihen-korbinian": {
+    "name": "维森科比尼安双料博克",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 7.4,
+      "market": "德国",
+      "variant": "Korbinian",
+      "scope": "装瓶版",
+      "source": "S009",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S009",
+      "tags": [
+        "李子",
+        "无花果",
+        "巧克力"
+      ],
+      "specialFeatures": "深色双料博克的对照点是成熟果香与深色麦芽",
+      "aroma": "巧克力与麦芽",
+      "palate": "李子和无花果",
+      "ibu": 16
+    }
+  },
+  "weihen-1516": {
+    "name": "维森1516窖藏啤酒",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 5.6,
+      "market": "德国",
+      "variant": "1516 Kellerbier",
+      "scope": "装瓶版",
+      "source": "S010",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S010",
+      "tags": [
+        "焦糖",
+        "麦芽"
+      ],
+      "specialFeatures": "琥珀色窖藏啤酒的辨识点是焦糖调和厚实感",
+      "body": "饱满",
+      "ibu": 25
+    }
+  },
+  "weihen-fest": {
+    "name": "维森节庆啤酒",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 5.8,
+      "market": "德国",
+      "variant": "Festbier",
+      "scope": "装瓶版",
+      "source": "S011",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S011",
+      "tags": [
+        "麦芽"
+      ],
+      "specialFeatures": "节庆版的重点是绵密泡沫之下的麦芽香",
+      "ibu": 26
+    }
+  },
+  "weihen-winter": {
+    "name": "维森冬季节庆啤酒",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 5.8,
+      "market": "德国",
+      "variant": "Winterfestbier",
+      "scope": "装瓶版",
+      "source": "S012",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S012",
+      "specialFeatures": "冬季版经过较长时间熟成，呈明亮金色。与节庆版比较时可以先看色泽和泡沫",
+      "ibu": 25
+    }
+  },
+  "schlenkerla-marzen": {
+    "name": "施伦克拉三月烟熏",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 5.1,
+      "market": "德国",
+      "variant": "Märzen",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S013",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S013",
+      "tags": [
+        "烟熏",
+        "山毛榉"
+      ],
+      "specialFeatures": "经典 Märzen 的烟气来自山毛榉木火熏制的麦芽",
+      "bitterness": "酒厂标值 30"
+    }
+  },
+  "schlenkerla-weizen": {
+    "name": "施伦克拉烟熏小麦",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 5.2,
+      "market": "德国",
+      "variant": "Weizen",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S013",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S013",
+      "tags": [
+        "烟熏",
+        "小麦"
+      ],
+      "specialFeatures": "混用小麦芽和大麦芽，上发酵，烟气较轻",
+      "bitterness": "酒厂标值 20"
+    }
+  },
+  "schlenkerla-urbock": {
+    "name": "施伦克拉烟熏博克",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 6.5,
+      "market": "德国",
+      "variant": "Urbock",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S013",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S013",
+      "tags": [
+        "烟熏",
+        "博克"
+      ],
+      "specialFeatures": "秋季烟熏博克，适合和经典三月啤酒比较厚度",
+      "body": "饱满",
+      "bitterness": "酒厂标值 40"
+    }
+  },
+  "schlenkerla-eiche": {
+    "name": "施伦克拉橡木双料博克",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 8,
+      "market": "德国",
+      "variant": "Eiche",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S013",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S013",
+      "tags": [
+        "烟熏",
+        "橡木"
+      ],
+      "specialFeatures": "双料博克用橡木火烘麦芽，可与山毛榉木熏制的三月啤酒对照",
+      "bitterness": "酒厂标值 35"
+    }
+  },
+  "schlenkerla-weichsel": {
+    "name": "施伦克拉樱桃木红啤",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 4.6,
+      "market": "德国",
+      "variant": "Weichsel",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S013",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S013",
+      "tags": [
+        "樱桃木",
+        "烟熏"
+      ],
+      "specialFeatures": "红色拉格用樱桃木烟熏麦芽，名称里的樱桃木指燃料",
+      "bitterness": "酒厂标值 28"
+    }
+  },
+  "schlenkerla-erle": {
+    "name": "施伦克拉桤木黑啤",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 4.2,
+      "market": "德国",
+      "variant": "Erle",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S013",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S013",
+      "tags": [
+        "桤木",
+        "烟熏"
+      ],
+      "specialFeatures": "这款黑拉格用桤木熏制麦芽，适合比较不同木材的烟香",
+      "bitterness": "酒厂标值 25"
+    }
+  },
+  "schlenkerla-fasten": {
+    "name": "施伦克拉斋期烟熏",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 5.9,
+      "market": "德国",
+      "variant": "Fastenbier",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S013",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S013",
+      "tags": [
+        "烟熏",
+        "酵母"
+      ],
+      "specialFeatures": "斋期限定，保留酵母的烟熏啤酒，比较时留意浑浊度"
+    }
+  },
+  "schlenkerla-krausen": {
+    "name": "施伦克拉克劳森",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 4.5,
+      "market": "德国",
+      "variant": "Kräusen",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S013",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S013",
+      "tags": [
+        "烟熏",
+        "拉格"
+      ],
+      "specialFeatures": "把窖藏浅色拉格与烟熏三月啤酒结合，不过滤，留有轻烟气息",
+      "bitterness": "酒厂标值 30"
+    }
+  },
+  "schlenkerla-hansla": {
+    "name": "施伦克拉汉斯拉低醇",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 0.9,
+      "market": "德国",
+      "variant": "Hansla",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S013",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S013",
+      "tags": [
+        "烟熏"
+      ],
+      "specialFeatures": "汉斯拉虽然度数低，酒厂标示的苦度值仍高于该厂三月啤酒",
+      "bitterness": "酒厂标值 35"
+    }
+  },
+  "sierra-pale": {
+    "name": "内华达山脉淡色艾尔",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 5.6,
+      "market": "美国",
+      "variant": "Pale Ale",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S014",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S014",
+      "tags": [
+        "酒花",
+        "柑橘"
+      ],
+      "specialFeatures": "美式淡色艾尔，可以和鱼雷 IPA 比较酒花气息与苦度",
+      "ibu": 38
+    }
+  },
+  "sierra-torpedo": {
+    "name": "内华达山脉鱼雷IPA",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 7.2,
+      "market": "美国",
+      "variant": "Torpedo Extra IPA",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S015",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S015",
+      "tags": [
+        "柑橘",
+        "酒花",
+        "松针"
+      ],
+      "specialFeatures": "酒花带出柑橘、热带水果和松针调。对苦味敏感可先对比同厂淡色艾尔",
+      "ibu": 65
+    }
+  },
+  "sierra-stout": {
+    "name": "内华达山脉世涛",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S105",
+      "specialFeatures": "酒厂美国版世涛突出美式酒花，可与波特的烘烤调比较。包装与库中待核",
+      "ibu": 50
+    },
+    "review": {
+      "reason": "美国站包装与 330 毫升条目尚未对应，风味仅作同名款参考",
+      "source": "S105"
+    }
+  },
+  "sierra-porter": {
+    "name": "内华达山脉波特",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S106",
+      "tags": [
+        "咖啡",
+        "可可"
+      ],
+      "specialFeatures": "酒厂美国版波特把咖啡与可可调放在一起。包装与库中待核",
+      "ibu": 32
+    },
+    "review": {
+      "reason": "美国站包装与 330 毫升条目尚未对应，风味仅作同名款参考",
+      "source": "S106"
+    }
+  },
+  "sierra-kellerweis": {
+    "name": "内华达山脉窖藏小麦",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S107",
+      "tags": [
+        "香蕉",
+        "丁香"
+      ],
+      "specialFeatures": "Kellerweis 用低酒花存在感衬托小麦发酵的香蕉与丁香气息"
+    },
+    "review": {
+      "reason": "待核 Kellerweis 发行市场和规格"
+    }
+  },
+  "sierra-narwhal": {
+    "name": "内华达山脉独角鲸",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 10.2,
+      "market": "美国",
+      "variant": "Narwhal 非桶陈",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S016",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S016",
+      "tags": [
+        "烘烤大麦",
+        "巧克力麦芽"
+      ],
+      "specialFeatures": "常规独角鲸使用烘烤大麦和巧克力麦芽，注意区分另售的桶陈版",
+      "ibu": 60
+    }
+  },
+  "sierra-narwhal-ba": {
+    "name": "内华达山脉桶陈独角鲸",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S108",
+      "specialFeatures": "桶陈 Narwhal 与常规版分开发行，比较时先确认瓶身年份和桶陈标识"
+    },
+    "review": {
+      "reason": "桶陈版需确认发行年份及规格，不能套用常规版",
+      "source": "S108"
+    }
+  },
+  "sierra-bigfoot": {
+    "name": "内华达山脉大脚怪大麦酒",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 9.6,
+      "market": "美国",
+      "variant": "Bigfoot 常规版",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S017",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S017",
+      "tags": [
+        "酒花"
+      ],
+      "specialFeatures": "大麦酒是啤酒风格。想比较高苦度可以把这款和鱼雷 IPA 并排看",
+      "ibu": 90
+    }
+  },
+  "sierra-otra-vez": {
+    "name": "内华达山脉龙舌兰桶Otra Vez",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S109",
+      "tags": [
+        "青柠",
+        "龙舌兰"
+      ],
+      "specialFeatures": "酒厂的 500 毫升示例以青柠和龙舌兰为线索。未确认库内 330 毫升版"
+    },
+    "review": {
+      "reason": "资料对应 500 毫升桶陈版，酒库为 330 毫升",
+      "source": "S109"
+    }
+  },
+  "sierra-trail-golden": {
+    "name": "内华达山脉Trail Pass金色无醇",
+    "volume_ml": 330,
+    "review": {
+      "reason": "无醇系列需核实具体款瓶标及上限符号",
+      "source": "S110"
+    }
+  },
+  "sierra-trail-ipa": {
+    "name": "内华达山脉Trail Pass无醇IPA",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S111",
+      "tags": [
+        "酒花",
+        "麦芽"
+      ],
+      "specialFeatures": "这款无醇 IPA 的酒厂资料强调传统酿造，留意麦芽质感与酒花苦味的对比"
+    },
+    "review": {
+      "reason": "无醇系列需核实具体款瓶标及上限符号",
+      "source": "S110"
+    }
+  },
+  "sierra-lava": {
+    "name": "内华达山脉Lava Lamp双倍浑浊",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S112",
+      "specialFeatures": "美国版双倍浑浊的苦度可与鱼雷比较，浑浊外观不能用来推算苦度",
+      "ibu": 45
+    },
+    "review": {
+      "reason": "美国站包装与 330 毫升条目尚未对应，风味仅作同名款参考",
+      "source": "S112"
+    }
+  },
+  "brooklyn-lager": {
+    "name": "布鲁克林拉格",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 5.2,
+      "market": "英国",
+      "variant": "Brooklyn Lager 33cl",
+      "scope": "装瓶版",
+      "source": "S188",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S188",
+      "specialFeatures": "琥珀色拉格，适合与同厂浅色皮尔森对比麦芽和色泽"
+    }
+  },
+  "brooklyn-pils": {
+    "name": "布鲁克林皮尔森",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 5,
+      "market": "美国",
+      "variant": "Brooklyn Pilsner",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S019",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S019",
+      "tags": [
+        "酒花"
+      ],
+      "specialFeatures": "使用 Bravo、Hallertau 和 Saaz 三种酒花，偏清脆爽口"
+    }
+  },
+  "brooklyn-east": {
+    "name": "布鲁克林东印度IPA",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 6.9,
+      "market": "美国",
+      "variant": "East IPA",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S020",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S020",
+      "tags": [
+        "核果",
+        "杜松",
+        "柑橘皮"
+      ],
+      "specialFeatures": "东印度 IPA 的辨识点是核果、杜松和柑橘皮香，收尾干净"
+    }
+  },
+  "brooklyn-fonio": {
+    "name": "布鲁克林Fonio Rising淡色艾尔",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 5,
+      "market": "美国",
+      "variant": "Fonio Rising Pale Ale",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S021",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S021",
+      "tags": [
+        "福尼奥谷物",
+        "柑橘"
+      ],
+      "specialFeatures": "这款淡色艾尔加入福尼奥谷物，别和同名 IPA 版本混淆",
+      "aroma": "清新的果香和柑橘"
+    }
+  },
+  "brooklyn-brown": {
+    "name": "布鲁克林棕色艾尔",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 5.6,
+      "market": "美国",
+      "variant": "Brooklyn Brown",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S018",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S018",
+      "tags": [
+        "吐司",
+        "可可",
+        "焦糖"
+      ],
+      "specialFeatures": "棕色艾尔把深烤吐司、淡可可和焦糖调放在一起"
+    }
+  },
+  "brooklyn-summer": {
+    "name": "布鲁克林夏日艾尔",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 5,
+      "market": "美国",
+      "variant": "Summer Ale",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S192",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S192",
+      "specialFeatures": "夏日版采用淡色艾尔风格，适合和同厂琥珀拉格比较"
+    }
+  },
+  "brooklyn-oktober": {
+    "name": "布鲁克林十月节啤酒",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 5.5,
+      "market": "美国",
+      "variant": "Oktoberfest",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S023",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S023",
+      "tags": [
+        "烘烤",
+        "麦芽"
+      ],
+      "specialFeatures": "三月啤酒风格的节庆拉格，留意烘烤调和德国酒花"
+    }
+  },
+  "brooklyn-pumpkin": {
+    "name": "布鲁克林Post Road南瓜艾尔",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 5,
+      "market": "美国",
+      "variant": "Post Road Pumpkin Ale",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S024",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S024",
+      "tags": [
+        "南瓜",
+        "肉豆蔻"
+      ],
+      "specialFeatures": "Post Road 用 Dickinson 南瓜与肉豆蔻构成暖香料调"
+    }
+  },
+  "brooklyn-chocolate": {
+    "name": "布鲁克林黑巧克力世涛",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 10,
+      "market": "美国",
+      "variant": "Black Chocolate Stout",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S025",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S025",
+      "tags": [
+        "黑巧克力",
+        "麦芽"
+      ],
+      "specialFeatures": "麦芽组合带来黑巧克力风味，不能据此判断是否添加巧克力"
+    }
+  },
+  "brooklyn-blackops": {
+    "name": "布鲁克林Black Ops桶陈世涛",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S113",
+      "tags": [
+        "波本桶"
+      ],
+      "specialFeatures": "Black Ops 属于波本桶陈帝国世涛，度数要先核对发行年份"
+    },
+    "review": {
+      "reason": "桶陈版本需对应发行年份和装瓶批次",
+      "source": "S113"
+    }
+  },
+  "jinga-white": {
+    "name": "京A阿白小麦",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 4.2,
+      "market": "中国",
+      "variant": "阿白小麦",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S026",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S026",
+      "tags": [
+        "橙香",
+        "芫荽"
+      ],
+      "specialFeatures": "阿白的橙香与芫荽籽香适合和香蕉调的德式小麦比较"
+    }
+  },
+  "jinga-dongbei": {
+    "name": "京A东北IPA",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 8,
+      "market": "中国",
+      "variant": "Dongbei IPA",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S027",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S028",
+      "tags": [
+        "桃子",
+        "番石榴",
+        "芒果"
+      ],
+      "specialFeatures": "浑浊、未过滤的东北 IPA，酒花香偏热带水果",
+      "aroma": "橘子、桃子、番石榴和芒果"
+    }
+  },
+  "jinga-worker": {
+    "name": "京A工人淡色艾尔",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 5,
+      "market": "中国",
+      "variant": "Worker’s Pale Ale",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S027",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S028",
+      "tags": [
+        "葡萄柚",
+        "松香",
+        "麦芽"
+      ],
+      "specialFeatures": "工人淡色把西柚与松香放在麦芽底味上",
+      "bitterness": "酒花苦味适中"
+    }
+  },
+  "jinga-tuhau": {
+    "name": "京A凸豪金比尔森",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 5,
+      "market": "中国",
+      "variant": "Tuhao Gold Pilsner",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S027",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S028",
+      "tags": [
+        "草本",
+        "酒花"
+      ],
+      "specialFeatures": "波西米亚风格，萨兹酒花的草本味与新世界酒花的果味搭配",
+      "finish": "微苦"
+    }
+  },
+  "jinga-moyu": {
+    "name": "京A摸鱼低醇",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 0.5,
+      "market": "中国",
+      "variant": "Slacker",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S027",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S028",
+      "tags": [
+        "酒花",
+        "热带水果"
+      ],
+      "specialFeatures": "低醇版仍走浑浊 IPA 的酒花与热带水果香路线"
+    }
+  },
+  "jinga-air": {
+    "name": "京A空气大爆表双倍IPA",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 8.8,
+      "market": "中国",
+      "variant": "Airpocalypse",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S027",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S027",
+      "tags": [
+        "麦芽",
+        "酒花"
+      ],
+      "specialFeatures": "双倍 IPA 用特种麦芽衬托酒花，适合与飞拳比较酒体"
+    }
+  },
+  "jinga-geisha": {
+    "name": "京A艺妓的胭脂红色艾尔",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 6.5,
+      "market": "中国",
+      "variant": "艺妓的胭脂",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S028",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S028",
+      "tags": [
+        "红麴",
+        "姜",
+        "山葵"
+      ],
+      "specialFeatures": "红麴米与啤酒麦芽发酵，山葵和姜带来辛香"
+    }
+  },
+  "jinga-flying": {
+    "name": "京A飞拳IPA",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 6.5,
+      "market": "中国",
+      "variant": "Flying Fist IPA",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S027",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S027",
+      "tags": [
+        "柑橘",
+        "酒花"
+      ],
+      "specialFeatures": "飞拳的柑橘香后面是适中的苦感，收尾利落"
+    }
+  },
+  "jinga-velvet": {
+    "name": "京A黑丝绒燕麦香草世涛",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 6.2,
+      "market": "中国",
+      "variant": "Black Velvet Vanilla Stout",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S027",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S027",
+      "tags": [
+        "香草",
+        "巧克力",
+        "咖啡"
+      ],
+      "specialFeatures": "使用波本浸泡的香草豆",
+      "aroma": "香草",
+      "palate": "巧克力和咖啡",
+      "finish": "烘烤麦芽的苦味"
+    }
+  },
+  "jinga-banana": {
+    "name": "京A香蕉炸弹小麦",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 5,
+      "market": "中国",
+      "variant": "Banana Bomb",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S027",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S027",
+      "tags": [
+        "香蕉",
+        "丁香"
+      ],
+      "specialFeatures": "发酵酵母带来明显香蕉与少许丁香香气"
+    }
+  },
+  "lindemans-kriek": {
+    "name": "林德曼樱桃兰比克",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S114",
+      "tags": [
+        "樱桃"
+      ],
+      "specialFeatures": "Kriek 以樱桃为主角，和黑加仑版本对照深色水果的差异"
+    },
+    "review": {
+      "reason": "果味、市场与包装需逐项匹配，未确认相同的 330 毫升装",
+      "source": "S115"
+    }
+  },
+  "lindemans-peach": {
+    "name": "林德曼桃子兰比克",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S116",
+      "tags": [
+        "桃子"
+      ],
+      "specialFeatures": "Pêcheresse 呈金色，用桃香对比同厂深色浆果版本"
+    },
+    "review": {
+      "reason": "果味、市场与包装需逐项匹配，未确认相同的 330 毫升装",
+      "source": "S115"
+    }
+  },
+  "lindemans-raspberry": {
+    "name": "林德曼覆盆子兰比克",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S117",
+      "tags": [
+        "覆盆子"
+      ],
+      "specialFeatures": "Framboise 连泡沫也带粉色，入口留意覆盆子甜酸交替"
+    },
+    "review": {
+      "reason": "果味、市场与包装需逐项匹配，未确认相同的 330 毫升装",
+      "source": "S115"
+    }
+  },
+  "lindemans-cassis": {
+    "name": "林德曼黑加仑兰比克",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S118",
+      "tags": [
+        "黑加仑"
+      ],
+      "specialFeatures": "Cassis 指黑加仑。可以和樱桃版对照，辨认黑色浆果的气息"
+    },
+    "review": {
+      "reason": "果味、市场与包装需逐项匹配，未确认相同的 330 毫升装",
+      "source": "S115"
+    }
+  },
+  "lindemans-apple": {
+    "name": "林德曼苹果兰比克",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S119",
+      "tags": [
+        "苹果"
+      ],
+      "specialFeatures": "Apple 微浑浊、呈蜂蜜金色，风格让人联想到带气泡的苹果酒"
+    },
+    "review": {
+      "reason": "果味、市场与包装需逐项匹配，未确认相同的 330 毫升装",
+      "source": "S115"
+    }
+  },
+  "lindemans-strawberry": {
+    "name": "林德曼草莓兰比克",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S120",
+      "tags": [
+        "草莓"
+      ],
+      "specialFeatures": "Strawberry 的线索是鲜草莓的甜酸感，适合与覆盆子版盲闻比较"
+    },
+    "review": {
+      "reason": "果味、市场与包装需逐项匹配，未确认相同的 330 毫升装",
+      "source": "S115"
+    }
+  },
+  "hitachino-white": {
+    "name": "常陆野猫头鹰白啤",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 5.5,
+      "market": "日本",
+      "variant": "Hitachino Nest White Ale",
+      "scope": "装瓶版",
+      "source": "S190",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S029",
+      "tags": [
+        "橙皮",
+        "芫荽",
+        "草本"
+      ],
+      "specialFeatures": "比利时白啤风格，使用橙皮和芫荽",
+      "aroma": "草本与橙皮",
+      "acidity": "清新的小麦酸味",
+      "ibu": 13
+    }
+  },
+  "hitachino-pale": {
+    "name": "常陆野猫头鹰淡色艾尔",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S121",
+      "tags": [
+        "麦芽",
+        "酒花"
+      ],
+      "specialFeatures": "330 毫升瓶装资料标示英式酿造路线，用英国麦芽和酒花。酒单与瓶装度数不同，先看包装",
+      "ibu": 20
+    },
+    "review": {
+      "reason": "酒厂酒单为 5.0% vol，零售瓶装为 5.5% vol，待核目标瓶标",
+      "source": "S122"
+    }
+  },
+  "hitachino-espresso": {
+    "name": "常陆野猫头鹰浓缩咖啡世涛",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 7,
+      "market": "日本",
+      "variant": "Espresso Stout",
+      "scope": "装瓶版",
+      "source": "S030",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S030",
+      "tags": [
+        "咖啡"
+      ],
+      "specialFeatures": "这款世涛的配料含咖啡豆，和仅靠烘烤麦芽表现咖啡调的酒区分开"
+    }
+  },
+  "fullers-pride": {
+    "name": "富勒伦敦之巅",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S123",
+      "specialFeatures": "以英国 440 毫升罐装为例，麦芽中带酒花的松木草本调。桶装和其他规格单独核对"
+    },
+    "review": {
+      "reason": "区分桶装和瓶罐，待查相同容量及销售市场",
+      "source": "S123"
+    }
+  },
+  "fullers-esb": {
+    "name": "富勒ESB特别苦啤",
+    "volume_ml": 330,
+    "review": {
+      "reason": "区分桶装和瓶罐，待查相同容量及销售市场"
+    }
+  },
+  "fullers-porter": {
+    "name": "富勒伦敦波特",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S124",
+      "tags": [
+        "巧克力",
+        "咖啡"
+      ],
+      "specialFeatures": "以酒厂 500 毫升版为参考，棕色、水晶与巧克力麦芽搭配 Fuggles 酒花",
+      "palate": "咖啡和巧克力调",
+      "finish": "顺滑"
+    },
+    "review": {
+      "reason": "厂商列示 500 毫升瓶装，未确认 330 毫升版本",
+      "source": "S124"
+    }
+  },
+  "fullers-honey": {
+    "name": "富勒Honey Dew金色艾尔",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S125",
+      "tags": [
+        "蜂蜜",
+        "麦芽"
+      ],
+      "specialFeatures": "以酒厂 500 毫升版为参考，采用英国麦芽与蜂蜜，留意麦芽甜与蜜香的区别"
+    },
+    "review": {
+      "reason": "品牌资料为 500 毫升，未确认库内 330 毫升版",
+      "source": "S125"
+    }
+  },
+  "dupont-saison": {
+    "name": "杜邦赛松",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 6.5,
+      "market": "比利时",
+      "variant": "Saison Dupont",
+      "scope": "装瓶版",
+      "source": "S031",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S031",
+      "tags": [
+        "丁香",
+        "葡萄柚"
+      ],
+      "specialFeatures": "比利时赛松适合用来认识发酵带来的香料调",
+      "aroma": "葡萄柚、白色水果与丁香"
+    }
+  },
+  "dupont-moinette": {
+    "name": "杜邦莫奈特金色艾尔",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 8.5,
+      "market": "比利时",
+      "variant": "Moinette Blonde",
+      "scope": "装瓶版",
+      "source": "S032",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S032",
+      "tags": [
+        "黄果",
+        "橙子",
+        "丁香"
+      ],
+      "specialFeatures": "莫奈特金色版的果香偏黄果与橙子，夹有丁香调"
+    }
+  },
+  "dupont-bons": {
+    "name": "杜邦美好祝愿",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S126",
+      "tags": [
+        "烤榛子",
+        "橙子",
+        "丁香"
+      ],
+      "specialFeatures": "美好祝愿可以从柑橘和烘烤调的组合入手",
+      "aroma": "橙、柠檬、丁香和烤榛子"
+    },
+    "review": {
+      "reason": "酒厂列有 375 毫升等规格，未列酒库的 330 毫升",
+      "source": "S126"
+    }
+  },
+  "chimay-red": {
+    "name": "智美红帽",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 7,
+      "market": "比利时",
+      "variant": "Chimay Red",
+      "scope": "装瓶版",
+      "source": "S033",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S033",
+      "tags": [
+        "吐司",
+        "焦糖"
+      ],
+      "specialFeatures": "红帽是铜色调的棕啤",
+      "palate": "水果、吐司与焦糖甜香"
+    }
+  },
+  "chimay-blue": {
+    "name": "智美蓝帽",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 9,
+      "market": "比利时",
+      "variant": "Chimay Blue 非桶陈",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S034",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S127",
+      "tags": [
+        "巧克力",
+        "果香"
+      ],
+      "specialFeatures": "蓝帽常规版可比较深色啤酒里水果和巧克力气息的交织"
+    }
+  },
+  "chimay-triple": {
+    "name": "智美白帽三料",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 8,
+      "market": "比利时",
+      "variant": "Chimay Triple",
+      "scope": "装瓶版",
+      "source": "S033",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S033",
+      "tags": [
+        "酒花",
+        "香料"
+      ],
+      "specialFeatures": "白帽三料用酒花苦味平衡果香和香料调"
+    }
+  },
+  "chimay-gold": {
+    "name": "智美金帽",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 4.8,
+      "market": "比利时",
+      "variant": "Chimay Gold",
+      "scope": "装瓶版",
+      "source": "S033",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S033",
+      "tags": [
+        "柑橘",
+        "香料"
+      ],
+      "specialFeatures": "金帽是浅色款，留意柑橘、花朵气息和辛香"
+    }
+  },
+  "chimay-150": {
+    "name": "智美绿帽150",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 10,
+      "market": "比利时",
+      "variant": "Chimay Green 150",
+      "scope": "装瓶版",
+      "source": "S033",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S033",
+      "tags": [
+        "果干",
+        "香料"
+      ],
+      "specialFeatures": "绿帽 150 是烈性金色艾尔，辨识点是果干与香料的组合"
+    }
+  },
+  "duvel-original": {
+    "name": "督威金色艾尔",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 8.5,
+      "market": "比利时",
+      "variant": "Duvel Original",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S035",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S035",
+      "tags": [
+        "酒花"
+      ],
+      "specialFeatures": "经典督威在瓶中再发酵并长时间熟成，可以比较酒花气息和气泡"
+    }
+  },
+  "duvel-citra": {
+    "name": "督威三花Citra",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 9.5,
+      "market": "比利时",
+      "variant": "Tripel Hop Citra",
+      "scope": "装瓶版",
+      "source": "S036",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S036",
+      "tags": [
+        "葡萄柚",
+        "热带水果"
+      ],
+      "specialFeatures": "三花版加入西楚酒花，带出葡萄柚和热带水果调"
+    }
+  },
+  "duvel-666": {
+    "name": "督威666",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 6.66,
+      "market": "比利时",
+      "variant": "Duvel 6,66",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S037",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S037",
+      "tags": [
+        "酒花",
+        "果香"
+      ],
+      "specialFeatures": "6,66 以六种酒花组合表现果香，对比三花版的西柚调"
+    }
+  },
+  "beer-1664": {
+    "name": "1664 Blanc白啤",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 5,
+      "market": "品牌国际站",
+      "variant": "1664 Blanc 经典白啤",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S038",
+      "confidence": "medium"
+    }
+  },
+  "1664-zero": {
+    "name": "1664 Blanc无醇0.0",
+    "volume_ml": 330,
+    "tasting": {
+      "source": "S128",
+      "tags": [
+        "柑橘",
+        "热带水果"
+      ],
+      "specialFeatures": "0.0 版仍有柑橘和热带水果调，注意区分带酒精的经典白啤"
+    },
+    "review": {
+      "reason": "保留旧版标称零度，未计入正数精确核验",
+      "source": "S128"
+    }
+  },
+  "1664-rose": {
+    "name": "1664 Rosé红果小麦",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 4.5,
+      "market": "加拿大",
+      "variant": "1664 Rosé",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S039",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S039",
+      "tags": [
+        "红莓"
+      ],
+      "specialFeatures": "Rosé 以红色浆果气息区别于经典 Blanc 的柑橘香"
+    }
+  },
+  "beer-hoegaarden": {
+    "name": "福佳白啤",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 4.9,
+      "market": "爱尔兰",
+      "variant": "Hoegaarden White 4×330ml 瓶装",
+      "scope": "装瓶版",
+      "source": "S189",
+      "confidence": "medium"
+    }
+  },
+  "beer-guinness": {
+    "name": "健力士Draught世涛",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 4.2,
+      "market": "英国",
+      "variant": "Guinness Draught",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S191",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S129",
+      "tags": [
+        "咖啡",
+        "巧克力"
+      ],
+      "specialFeatures": "Draught 版可以把绵密泡沫和烘烤调分开感受",
+      "palate": "咖啡与巧克力"
+    }
+  },
+  "beer-bud-zero": {
+    "name": "百威零度",
+    "volume_ml": 355,
+    "review": {
+      "reason": "保留旧版标称零度，未计入正数精确核验"
+    }
+  },
+  "beer-shark-ipa": {
+    "name": "迷失海岸Indica IPA",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 6.5,
+      "market": "美国",
+      "variant": "Indica IPA",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S042",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S042",
+      "tags": [
+        "酒花"
+      ],
+      "specialFeatures": "Indica IPA 的线索是充足的酒花感和厚实的酒体",
+      "body": "饱满"
+    }
+  },
+  "lostcoast-greatwhite": {
+    "name": "迷失海岸大白鲨小麦",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 4.8,
+      "market": "美国",
+      "variant": "Great White",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S042",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S042",
+      "tags": [
+        "柑橘",
+        "芫荽"
+      ],
+      "specialFeatures": "这款未过滤白啤能同时表现饱满与清爽",
+      "aroma": "柑橘与芫荽",
+      "body": "饱满",
+      "ibu": 15
+    }
+  },
+  "beer-peanut-stout": {
+    "name": "打嗝海狸花生酱牛奶世涛",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 5.3,
+      "market": "美国",
+      "variant": "Peanut Butter Milk Stout 非氮气版",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S043",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S043",
+      "tags": [
+        "烤花生",
+        "黑巧克力",
+        "咖啡"
+      ],
+      "specialFeatures": "常规牛奶世涛的看点是坚果香与深烘调的结合",
+      "aroma": "烤花生、黑巧克力与咖啡"
+    }
+  },
+  "glenfiddich-12": {
+    "name": "格兰菲迪12年",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Glenfiddich 12",
+      "scope": "装瓶版",
+      "source": "S044",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S044",
+      "tags": [
+        "梨",
+        "苹果",
+        "蜂蜜"
+      ],
+      "specialFeatures": "从鲜果到甜点的变化很直观",
+      "aroma": "苹果、梨和蜂蜜",
+      "palate": "奶油糖、麦芽和淡淡的橡木香料"
+    }
+  },
+  "glenfiddich-14": {
+    "name": "格兰菲迪14年波本桶",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 43,
+      "market": "英国",
+      "variant": "Bourbon Barrel Reserve 14",
+      "scope": "装瓶版",
+      "source": "S193",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S130",
+      "tags": [
+        "波本桶",
+        "红糖",
+        "肉桂"
+      ],
+      "specialFeatures": "选用波本桶熟成，适合拿来与 12 年的鲜果调比较",
+      "aroma": "香草、柑橘、焦糖化的红糖与肉桂"
+    }
+  },
+  "whisky-glenfiddich-15": {
+    "name": "格兰菲迪15年",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Solera 15",
+      "scope": "装瓶版",
+      "source": "S194",
+      "confidence": "medium"
+    }
+  },
+  "glenfiddich-18": {
+    "name": "格兰菲迪18年",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "18 Year Old",
+      "scope": "装瓶版",
+      "source": "S195",
+      "confidence": "medium"
+    }
+  },
+  "glenfiddich-21": {
+    "name": "格兰菲迪21年",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Gran Reserva 21 朗姆桶收尾",
+      "scope": "装瓶版",
+      "source": "S046",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S131",
+      "tags": [
+        "香蕉",
+        "无花果",
+        "朗姆桶"
+      ],
+      "specialFeatures": "Gran Reserva 用朗姆桶收尾，在熟果香里找桶陈的甜香",
+      "aroma": "香蕉、无花果、太妃糖与香草"
+    }
+  },
+  "glenfiddich-projectxx": {
+    "name": "格兰菲迪实验系列XX",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 47,
+      "market": "英国",
+      "variant": "Project XX",
+      "scope": "装瓶版",
+      "source": "S047",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S047",
+      "tags": [
+        "苹果花",
+        "熟梨",
+        "甘草"
+      ],
+      "specialFeatures": "Project XX 可以用熟梨与甘草的反差来记",
+      "aroma": "苹果花和熟梨",
+      "palate": "甘草与糖果调"
+    }
+  },
+  "glenfiddich-ipa": {
+    "name": "格兰菲迪IPA实验系列",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 43,
+      "market": "英国",
+      "variant": "IPA Cask",
+      "scope": "装瓶版",
+      "source": "S048",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S048",
+      "tags": [
+        "IPA桶",
+        "柠檬",
+        "苹果"
+      ],
+      "specialFeatures": "在装过 IPA 的桶中收尾，适合比较酒花桶和常规橡木桶的差别",
+      "aroma": "可留意柠檬、苹果与奶油的组合"
+    }
+  },
+  "glenfiddich-fire": {
+    "name": "格兰菲迪Fire & Cane",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 43,
+      "market": "英国",
+      "variant": "Fire & Cane",
+      "scope": "装瓶版",
+      "source": "S049",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S049",
+      "tags": [
+        "烟熏",
+        "苹果",
+        "朗姆桶"
+      ],
+      "specialFeatures": "Fire & Cane 将烟熏调与朗姆桶收尾放在一起",
+      "aroma": "苹果与轻烟"
+    }
+  },
+  "glenfiddich-orchard": {
+    "name": "格兰菲迪Orchard Experiment",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 43,
+      "market": "英国",
+      "variant": "Orchard Experiment",
+      "scope": "装瓶版",
+      "source": "S050",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S132",
+      "tags": [
+        "苹果",
+        "焦糖",
+        "橡木香料"
+      ],
+      "specialFeatures": "Orchard Experiment 用盛过萨默塞特苹果利口酒的桶收尾",
+      "palate": "苹果、香草和橡木香料",
+      "finish": "焦糖调延续"
+    }
+  },
+  "glenlivet-12": {
+    "name": "格兰威特12年",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Double Oak 12",
+      "scope": "装瓶版",
+      "source": "S196",
+      "confidence": "medium"
+    }
+  },
+  "glenlivet-15": {
+    "name": "格兰威特15年法国橡木",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "French Oak Reserve 15",
+      "scope": "装瓶版",
+      "source": "S197",
+      "confidence": "medium"
+    }
+  },
+  "glenlivet-18": {
+    "name": "格兰威特18年",
+    "volume_ml": 700,
+    "tasting": {
+      "source": "S133",
+      "tags": [
+        "太妃糖",
+        "甜橙",
+        "葡萄干"
+      ],
+      "specialFeatures": "品鉴示例限 18 年 Batch Reserve，先确认瓶身是否有这一行字",
+      "aroma": "浓果香、太妃糖",
+      "palate": "甜橙和暖香料",
+      "finish": "葡萄干和香料留得较久"
+    },
+    "review": {
+      "reason": "需确认是否为 Batch Reserve。旧版和现行装瓶存在度数差异",
+      "source": "S051"
+    }
+  },
+  "glenlivet-founder": {
+    "name": "格兰威特创始人甄选",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Founder’s Reserve",
+      "scope": "装瓶版",
+      "source": "S198",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S134",
+      "tags": [
+        "甜橙",
+        "奶油",
+        "香草"
+      ],
+      "specialFeatures": "创始人甄选可以先分辨橙香与奶油调",
+      "aroma": "甜橙等柑橘香，带有奶油香草气息"
+    }
+  },
+  "glenlivet-caribbean": {
+    "name": "格兰威特加勒比珍藏",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Caribbean Reserve",
+      "scope": "装瓶版",
+      "source": "S199",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S135",
+      "tags": [
+        "香蕉",
+        "梨",
+        "朗姆桶"
+      ],
+      "specialFeatures": "部分酒液用朗姆桶收尾，适合与偏橙香的创始人甄选对照",
+      "aroma": "梨、苹果与糖渍香蕉",
+      "palate": "焦糖、太妃糖，再转为橘香"
+    }
+  },
+  "glenlivet-21": {
+    "name": "格兰威特21年",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 43,
+      "market": "英国",
+      "variant": "Sample Room 21",
+      "scope": "装瓶版",
+      "source": "S052",
+      "confidence": "high"
+    }
+  },
+  "walker-red": {
+    "name": "尊尼获加红牌",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Red Label",
+      "scope": "装瓶版",
+      "source": "S053",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S136",
+      "tags": [
+        "苹果",
+        "柑橘",
+        "香料"
+      ],
+      "specialFeatures": "红牌的辨认线索是果香中的辛香",
+      "aroma": "苹果与柑橘，带辛香"
+    }
+  },
+  "walker-black": {
+    "name": "尊尼获加黑牌12年",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Black Label 12",
+      "scope": "装瓶版",
+      "source": "S054",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S054",
+      "tags": [
+        "烟熏",
+        "香草",
+        "果香"
+      ],
+      "specialFeatures": "黑牌 12 年把香草甜香包在烟熏调里"
+    }
+  },
+  "walker-double": {
+    "name": "尊尼获加醇黑",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Double Black",
+      "scope": "装瓶版",
+      "source": "S055",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S055",
+      "tags": [
+        "烟熏",
+        "泥煤",
+        "丁香"
+      ],
+      "specialFeatures": "醇黑适合比较烟气和干果的层次",
+      "aroma": "甜烟、丁香",
+      "palate": "泥煤烟、果干和橙皮",
+      "finish": "烟熏延续"
+    }
+  },
+  "walker-green": {
+    "name": "尊尼获加绿牌15年",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 43,
+      "market": "英国",
+      "variant": "Green Label 15",
+      "scope": "装瓶版",
+      "source": "S056",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S056",
+      "tags": [
+        "泥煤",
+        "烟熏",
+        "麦芽"
+      ],
+      "specialFeatures": "绿牌 15 年是调和麦芽，可以比较麦芽与烟气的平衡",
+      "palate": "泥煤、轻烟、麦芽与果味"
+    }
+  },
+  "walker-gold": {
+    "name": "尊尼获加金牌珍藏",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "品牌国际站",
+      "variant": "Gold Label Reserve",
+      "scope": "装瓶版",
+      "source": "S057",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S057",
+      "tags": [
+        "蜂蜜",
+        "奶油",
+        "香草"
+      ],
+      "specialFeatures": "金牌珍藏可以从奶油与蜂蜜的组合入手",
+      "aroma": "蜂蜜、奶油和淡香草"
+    }
+  },
+  "walker-blue": {
+    "name": "尊尼获加蓝牌",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Blue Label 常规版",
+      "scope": "装瓶版",
+      "source": "S058",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S058",
+      "tags": [
+        "蜂蜜",
+        "香草",
+        "烟熏"
+      ],
+      "specialFeatures": "蓝牌的对照点是甜香之后的烟气",
+      "palate": "香草、蜂蜜",
+      "finish": "较长，带轻烟"
+    }
+  },
+  "whisky-glendronach-12": {
+    "name": "格兰多纳12年",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 43,
+      "market": "英国",
+      "variant": "The Glendronach 12",
+      "scope": "装瓶版",
+      "source": "S059",
+      "confidence": "medium"
+    }
+  },
+  "glendronach-15": {
+    "name": "格兰多纳15年",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 46,
+      "market": "英国",
+      "variant": "The Glendronach 15",
+      "scope": "装瓶版",
+      "source": "S059",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S137",
+      "tags": [
+        "水果蛋糕",
+        "黑巧克力"
+      ],
+      "specialFeatures": "15 年的果干糕点香与可可苦感可以分开辨认",
+      "palate": "水果蛋糕与偏苦的黑巧克力"
+    }
+  },
+  "glendronach-18": {
+    "name": "格兰多纳18年",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 46,
+      "market": "英国",
+      "variant": "The Glendronach 18",
+      "scope": "装瓶版",
+      "source": "S059",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S138",
+      "tags": [
+        "雪莉桶",
+        "蜜糖",
+        "果酱"
+      ],
+      "specialFeatures": "18 年以西班牙奥洛罗索雪莉桶熟成",
+      "aroma": "果酱、水果蛋糕和蜂蜜"
+    }
+  },
+  "whisky-laphroaig-10": {
+    "name": "拉弗格10年",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Laphroaig 10 常规 70cl 版",
+      "scope": "装瓶版",
+      "source": "S213",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S139",
+      "tags": [
+        "泥煤",
+        "海藻",
+        "碘",
+        "烟熏"
+      ],
+      "specialFeatures": "经典 10 年以波本桶熟成，海藻调让它区别于单纯的焦木烟",
+      "aroma": "海藻、碘和泥煤烟，夹一点甜香"
+    }
+  },
+  "laphroaig-quarter": {
+    "name": "拉弗格四分之一桶",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 48,
+      "market": "英国",
+      "variant": "Quarter Cask",
+      "scope": "装瓶版",
+      "source": "S061",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S061",
+      "tags": [
+        "泥煤",
+        "椰子",
+        "香蕉",
+        "烟熏"
+      ],
+      "specialFeatures": "四分之一桶版本把热带果香和烟气放在一起",
+      "aroma": "泥煤烟、椰子与香蕉",
+      "palate": "烟气深，带一点甜"
+    }
+  },
+  "laphroaig-select": {
+    "name": "拉弗格精选",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Select",
+      "scope": "装瓶版",
+      "source": "S062",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S062",
+      "tags": [
+        "泥煤",
+        "矿物",
+        "姜"
+      ],
+      "specialFeatures": "精选版可以从闻起来的药感与入口时的轻盈作对照",
+      "aroma": "矿物、泥煤和药草气息",
+      "palate": "姜与香草"
+    }
+  },
+  "laphroaig-sherry": {
+    "name": "拉弗格10年雪莉桶",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 48,
+      "market": "英国",
+      "variant": "Sherry Oak Finish 10",
+      "scope": "装瓶版",
+      "source": "S063",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S063",
+      "tags": [
+        "泥煤",
+        "蜂蜜",
+        "雪莉桶",
+        "烟熏"
+      ],
+      "specialFeatures": "这版 10 年多了雪莉桶收尾，比较时留意泥煤烟里的蜂蜜调"
+    }
+  },
+  "aberlour-12": {
+    "name": "亚伯乐12年双桶",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Double Cask 12",
+      "scope": "装瓶版",
+      "source": "S064",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S140",
+      "tags": [
+        "红苹果",
+        "肉桂",
+        "柑橘"
+      ],
+      "specialFeatures": "12 年双桶可先找鲜果与香料的搭配",
+      "aroma": "红苹果、肉桂与柑橘"
+    }
+  },
+  "aberlour-16": {
+    "name": "亚伯乐16年",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Double Cask 16",
+      "scope": "装瓶版",
+      "source": "S064",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S141",
+      "tags": [
+        "李子",
+        "葡萄干",
+        "雪莉桶"
+      ],
+      "specialFeatures": "16 年双桶可与 12 年的苹果香比较，果干调更值得留意",
+      "aroma": "李子、葡萄干",
+      "palate": "果味饱满",
+      "finish": "持续较久，带少许辛香"
+    }
+  },
+  "aberlour-abunadh": {
+    "name": "亚伯乐A'bunadh雪莉原酒",
+    "volume_ml": 700,
+    "tasting": {
+      "source": "S142",
+      "tags": [
+        "黑樱桃",
+        "姜",
+        "黑巧克力"
+      ],
+      "specialFeatures": "A’bunadh 按批次装瓶，要按批号查度数。以下是品牌给这款酒的风味线索",
+      "aroma": "香料、果仁糖和橙子",
+      "palate": "黑樱桃、姜和黑巧克力"
+    },
+    "review": {
+      "reason": "原桶强度随批次变化，待核批号和瓶标",
+      "source": "S142"
+    }
+  },
+  "jameson-original": {
+    "name": "尊美醇原味",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Jameson Original",
+      "scope": "装瓶版",
+      "source": "S065",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S143",
+      "tags": [
+        "烤木",
+        "坚果",
+        "香草"
+      ],
+      "specialFeatures": "原味的线索是烘烤木香之后的坚果调",
+      "palate": "烤木、香草、坚果与少许雪莉甜香"
+    }
+  },
+  "jameson-blackbarrel": {
+    "name": "尊美醇黑桶",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Black Barrel",
+      "scope": "装瓶版",
+      "source": "S066",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S144",
+      "tags": [
+        "双重炙烤桶",
+        "香草",
+        "香料"
+      ],
+      "specialFeatures": "黑桶经过双重炙烤的桶熟成，可与原味的烘烤调对照",
+      "palate": "香草和辛香料"
+    }
+  },
+  "whisky-yamazaki-nv": {
+    "name": "山崎Distiller's Reserve",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 43,
+      "market": "英国",
+      "variant": "Yamazaki Distiller’s Reserve",
+      "scope": "装瓶版",
+      "source": "S200",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S145",
+      "tags": [
+        "草莓",
+        "樱桃",
+        "水楢木"
+      ],
+      "specialFeatures": "这款山崎可比较红色水果与木香",
+      "aroma": "草莓、樱桃与水楢木",
+      "palate": "覆盆子、白桃与少许椰子",
+      "finish": "香草与淡肉桂"
+    }
+  },
+  "yamazaki-12": {
+    "name": "山崎12年",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 43,
+      "market": "英国",
+      "variant": "Yamazaki 12 常规版",
+      "scope": "装瓶版",
+      "source": "S201",
+      "confidence": "medium"
+    }
+  },
+  "hakushu-12": {
+    "name": "白州12年",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 43,
+      "market": "英国",
+      "variant": "Hakushu 12",
+      "scope": "装瓶版",
+      "source": "S202",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S146",
+      "tags": [
+        "草本",
+        "烟熏"
+      ],
+      "specialFeatures": "白州 12 年的草本调与烟气，适合与山崎的果香对照"
+    }
+  },
+  "hibiki-harmony": {
+    "name": "响和风醇韵",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 43,
+      "market": "英国",
+      "variant": "Hibiki Japanese Harmony",
+      "scope": "装瓶版",
+      "source": "S203",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S147",
+      "tags": [
+        "玫瑰",
+        "荔枝",
+        "檀木"
+      ],
+      "specialFeatures": "响和风醇韵把花果调与木香放在一起",
+      "aroma": "玫瑰、荔枝、迷迭香与檀木",
+      "palate": "蜂蜜、糖渍橙皮和白巧克力"
+    }
+  },
+  "toki": {
+    "name": "三得利季Toki",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 43,
+      "market": "英国",
+      "variant": "Suntory Toki",
+      "scope": "装瓶版",
+      "source": "S068",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S068",
+      "tags": [
+        "罗勒",
+        "青苹果",
+        "蜂蜜"
+      ],
+      "specialFeatures": "季用草本和青果调与响的玫瑰、荔枝调作对照",
+      "aroma": "罗勒、青苹果和蜂蜜"
+    }
+  },
+  "fenjiu-20": {
+    "name": "汾酒青花20",
+    "volume_ml": 500,
+    "tasting": {
+      "source": "S148",
+      "tags": [
+        "清香"
+      ],
+      "specialFeatures": "青花 20 可用来认识清香型的净爽收尾。相同容量有多种度数，香型无法预测刺激感",
+      "palate": "品牌描述偏绵柔",
+      "finish": "爽净、绵长"
+    },
+    "review": {
+      "reason": "500 毫升有 42 度和 53 度两种，待核对应瓶标",
+      "source": "S148"
+    }
+  },
+  "baijiu-fenjiu-30": {
+    "name": "汾酒青花30",
+    "volume_ml": 500,
+    "tasting": {
+      "source": "S149",
+      "tags": [
+        "清香"
+      ],
+      "specialFeatures": "青花 30 的品牌笔记突出绵甜与爽净，比较 20 年前先核对瓶标度数",
+      "finish": "回味较长"
+    },
+    "review": {
+      "reason": "500 毫升有 42、48 和 53 度版本，待核瓶标",
+      "source": "S069"
+    }
+  },
+  "fenjiu-40": {
+    "name": "汾酒青花40",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 53,
+      "market": "中国",
+      "variant": "青花汾酒40",
+      "scope": "装瓶版",
+      "source": "S069",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S069",
+      "specialFeatures": "青花 40 在酒厂目录中列出 500 毫升、53 度版本，不能从年数推断甜度"
+    }
+  },
+  "fenjiu-laobai10": {
+    "name": "老白汾10",
+    "volume_ml": 500,
+    "review": {
+      "reason": "酒厂目录列 475 毫升，与库内 500 毫升不一致，待查瓶标",
+      "source": "S069"
+    }
+  },
+  "fenjiu-laobai15": {
+    "name": "老白汾封坛15",
+    "volume_ml": 500,
+    "tasting": {
+      "source": "S150",
+      "specialFeatures": "老白汾封坛 15 的原料包括高粱、大麦和豌豆，酒厂列示规格与库内不同"
+    },
+    "review": {
+      "reason": "酒厂目录列 475 毫升，与库内 500 毫升不一致，待查瓶标",
+      "source": "S069"
+    }
+  },
+  "fenjiu-chunrou": {
+    "name": "老白汾醇柔",
+    "volume_ml": 500,
+    "review": {
+      "reason": "酒厂目录列 475 毫升，与库内 500 毫升不一致，待查瓶标",
+      "source": "S069"
+    }
+  },
+  "fenjiu-panama": {
+    "name": "汾酒巴拿马",
+    "volume_ml": 500,
+    "review": {
+      "reason": "酒厂目录列 475 毫升，与库内 500 毫升不一致，待查瓶标",
+      "source": "S069"
+    }
+  },
+  "fenjiu-panama10": {
+    "name": "汾酒巴拿马10",
+    "volume_ml": 500,
+    "review": {
+      "reason": "酒厂目录列 475 毫升，与库内 500 毫升不一致，待查瓶标",
+      "source": "S069"
+    }
+  },
+  "fenjiu-bofen": {
+    "name": "汾酒黄盖玻汾53度",
+    "volume_ml": 475,
+    "alcohol": {
+      "value": 53,
+      "market": "中国",
+      "variant": "53度玻瓶汾酒",
+      "scope": "装瓶版",
+      "source": "S069",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S069",
+      "specialFeatures": "黄盖玻汾按 53 度 475 毫升核对，同系列另有其他度数，不能只看瓶形"
+    }
+  },
+  "fenjiu-rubo": {
+    "name": "汾酒乳玻",
+    "volume_ml": 500,
+    "review": {
+      "reason": "酒厂目录列 475 毫升，与库内 500 毫升不一致，待查瓶标",
+      "source": "S069"
+    }
+  },
+  "baijiu-wuliangye": {
+    "name": "第八代五粮液",
+    "volume_ml": 500,
+    "tasting": {
+      "source": "S151",
+      "tags": [
+        "浓香"
+      ],
+      "specialFeatures": "第八代五粮液是宜宾多粮浓香路线，可以从高粱、大米、糯米、小麦和玉米的原料组合认识它"
+    },
+    "review": {
+      "reason": "查到 52 度商品资料，酒库未锁定度数版，需核正背标",
+      "source": "S151"
+    }
+  },
+  "wuliangye-1618": {
+    "name": "五粮液1618",
+    "volume_ml": 500,
+    "tasting": {
+      "source": "S152",
+      "specialFeatures": "1618 有独立的产品说明，不能把同厂第八代的参数直接套到这款上"
+    },
+    "review": {
+      "reason": "待核度数版本、完整品名及包装代次",
+      "source": "S152"
+    }
+  },
+  "wuliangye-classic": {
+    "name": "经典五粮液",
+    "volume_ml": 500,
+    "review": {
+      "reason": "待核度数版本、完整品名及包装代次"
+    }
+  },
+  "guojiao-1573": {
+    "name": "国窖1573经典装",
+    "volume_ml": 500,
+    "tasting": {
+      "source": "S153",
+      "specialFeatures": "国窖 1573 的名称和泸州老窖的老窖池年代有关，不能当成瓶中酒龄"
+    },
+    "review": {
+      "reason": "待核度数版本、完整品名及包装代次",
+      "source": "S153"
+    }
+  },
+  "luzhou-tequ60": {
+    "name": "泸州老窖特曲60版",
+    "volume_ml": 500,
+    "tasting": {
+      "source": "S154",
+      "specialFeatures": "60 版是沿用上世纪六十年代特曲外观的复刻系列，60 指版本，不能用作酒龄或度数"
+    },
+    "review": {
+      "reason": "酒厂列出同规格 38、43 和 52 度三版，需核瓶标",
+      "source": "S154"
+    }
+  },
+  "luzhou-jingcai": {
+    "name": "泸州老窖特曲晶彩",
+    "volume_ml": 500,
+    "review": {
+      "reason": "待核度数版本、完整品名及包装代次"
+    }
+  },
+  "luzhou-jiaoling30": {
+    "name": "泸州老窖窖龄30",
+    "volume_ml": 500,
+    "review": {
+      "reason": "待核度数版本、完整品名及包装代次"
+    }
+  },
+  "luzhou-jiaoling60": {
+    "name": "泸州老窖窖龄60",
+    "volume_ml": 500,
+    "review": {
+      "reason": "待核度数版本、完整品名及包装代次"
+    }
+  },
+  "luzhou-jiaoling90": {
+    "name": "泸州老窖窖龄90",
+    "volume_ml": 500,
+    "review": {
+      "reason": "待核度数版本、完整品名及包装代次"
+    }
+  },
+  "luzhou-touqu": {
+    "name": "泸州老窖头曲",
+    "volume_ml": 500,
+    "review": {
+      "reason": "待核度数版本、完整品名及包装代次"
+    }
+  },
+  "baijiu-moutai-1935": {
+    "name": "茅台1935",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 53,
+      "market": "中国",
+      "variant": "茅台1935",
+      "scope": "装瓶版",
+      "source": "S070",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S070",
+      "tags": [
+        "酱香"
+      ],
+      "specialFeatures": "茅台 1935 以高粱、小麦和水为原料，是比较酱香和浓香的一个明确样本"
+    }
+  },
+  "spirit-hendricks": {
+    "name": "亨利爵士金酒",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 41.4,
+      "market": "英国",
+      "variant": "Hendrick’s Original",
+      "scope": "装瓶版",
+      "source": "S071",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S071",
+      "tags": [
+        "黄瓜",
+        "玫瑰"
+      ],
+      "specialFeatures": "原版以黄瓜和玫瑰为线索，适合与同厂海岸植物版比较"
+    }
+  },
+  "hendricks-orbium": {
+    "name": "亨利爵士Orbium金酒",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 43.4,
+      "market": "英国",
+      "variant": "Orbium",
+      "scope": "装瓶版",
+      "source": "S072",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S072",
+      "tags": [
+        "奎宁"
+      ],
+      "specialFeatures": "Orbium 引入奎宁这条线索，尝试前可以先判断是否喜欢汤力水那类苦调"
+    }
+  },
+  "hendricks-neptunia": {
+    "name": "亨利爵士Neptunia金酒",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 43.4,
+      "market": "英国",
+      "variant": "Neptunia",
+      "scope": "装瓶版",
+      "source": "S073",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S073",
+      "tags": [
+        "柑橘",
+        "海岸植物"
+      ],
+      "specialFeatures": "Neptunia 以海岸植物搭配柑橘，和原版的黄瓜调区别明显"
+    }
+  },
+  "hennessy-vs": {
+    "name": "轩尼诗VS",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "VS",
+      "scope": "装瓶版",
+      "source": "S204",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S155",
+      "tags": [
+        "烘烤",
+        "果香"
+      ],
+      "specialFeatures": "VS 在新橡木桶中熟成，留意烘烤和果香的组合"
+    }
+  },
+  "hennessy-vsop": {
+    "name": "轩尼诗VSOP",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "VSOP",
+      "scope": "装瓶版",
+      "source": "S205",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S156",
+      "tags": [
+        "杏子",
+        "香草",
+        "橡木"
+      ],
+      "specialFeatures": "VSOP 可以从杏子到橡木的变化入手",
+      "aroma": "甜杏香",
+      "palate": "香草与柔和木香"
+    }
+  },
+  "hennessy-xo": {
+    "name": "轩尼诗XO",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "XO",
+      "scope": "装瓶版",
+      "source": "S206",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S157",
+      "tags": [
+        "香料",
+        "橡木"
+      ],
+      "specialFeatures": "以品牌 75 厘升版的品鉴为例，可以从果味走向木桶和香料感。度数另核 70 厘升版",
+      "palate": "品牌描述有逐渐升起的暖感"
+    }
+  },
+  "patron-silver": {
+    "name": "培恩银樽龙舌兰",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Patrón Silver",
+      "scope": "装瓶版",
+      "source": "S207",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S158",
+      "tags": [
+        "龙舌兰"
+      ],
+      "specialFeatures": "银樽适合观察清晰的龙舌兰本味与清脆收口"
+    }
+  },
+  "patron-reposado": {
+    "name": "培恩金樽Reposado",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Patrón Reposado",
+      "scope": "装瓶版",
+      "source": "S208",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S159",
+      "tags": [
+        "龙舌兰",
+        "橡木"
+      ],
+      "specialFeatures": "培恩 Reposado 在橡木桶中熟成至少四个月，留意淡橡木调"
+    }
+  },
+  "patron-anejo": {
+    "name": "培恩陈年Añejo",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Patrón Añejo",
+      "scope": "装瓶版",
+      "source": "S209",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S158",
+      "tags": [
+        "龙舌兰",
+        "木香"
+      ],
+      "specialFeatures": "Añejo 熟成时间更长，适合与 Reposado 比较木香的层次"
+    }
+  },
+  "absolut-original": {
+    "name": "绝对伏特加原味",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Absolut Vodka",
+      "scope": "装瓶版",
+      "source": "S210",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S160",
+      "tags": [
+        "小麦"
+      ],
+      "specialFeatures": "原味以小麦为原料，可以用来和同品牌两款柑橘风味版比较"
+    }
+  },
+  "absolut-citron": {
+    "name": "绝对伏特加柠檬味",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Citron",
+      "scope": "装瓶版",
+      "source": "S077",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S161",
+      "tags": [
+        "柠檬"
+      ],
+      "specialFeatures": "Citron 以柠檬为主线，可与橘子调的 Mandrin 对比"
+    }
+  },
+  "absolut-mandrin": {
+    "name": "绝对伏特加柑橘味",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Mandarin",
+      "scope": "装瓶版",
+      "source": "S078",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S162",
+      "tags": [
+        "柑橘"
+      ],
+      "specialFeatures": "Mandrin 从橘子调入手，和柠檬版作对照"
+    }
+  },
+  "wine-cloudy-bay": {
+    "name": "云雾之湾长相思",
+    "volume_ml": 750,
+    "tasting": {
+      "source": "S163",
+      "specialFeatures": "品鉴示例取 2025 年长相思，留意桃子、接骨木花、青柠和鲜柠檬。其他年份需单独核对"
+    },
+    "review": {
+      "reason": "缺少采收年份与销售市场，不采用其他年份技术表的度数",
+      "source": "S163"
+    }
+  },
+  "cloudybay-chardonnay": {
+    "name": "云雾之湾霞多丽",
+    "volume_ml": 750,
+    "tasting": {
+      "source": "S164",
+      "specialFeatures": "品鉴示例取 2023 年霞多丽，柑橘果味里有轻微橡木调，部分酒液在橡木桶中发酵"
+    },
+    "review": {
+      "reason": "缺少采收年份与销售市场，不采用其他年份技术表的度数",
+      "source": "S164"
+    }
+  },
+  "cloudybay-tekoko": {
+    "name": "云雾之湾Te Koko",
+    "volume_ml": 750,
+    "tasting": {
+      "source": "S165",
+      "specialFeatures": "品鉴示例取 2024 年 Te Koko 长相思。法国橡木桶发酵，可留意白桃、柑橘和番石榴气息"
+    },
+    "review": {
+      "reason": "缺少采收年份与销售市场，不采用其他年份技术表的度数",
+      "source": "S165"
+    }
+  },
+  "cloudybay-pinot": {
+    "name": "云雾之湾黑皮诺",
+    "volume_ml": 750,
+    "tasting": {
+      "source": "S166",
+      "specialFeatures": "品鉴示例取 2023 年黑皮诺，以樱桃调认识这款红葡萄酒"
+    },
+    "review": {
+      "reason": "缺少采收年份与销售市场，不采用其他年份技术表的度数",
+      "source": "S166"
+    }
+  },
+  "penfolds-koonunga": {
+    "name": "奔富寇兰山赤霞珠",
+    "volume_ml": 750,
+    "tasting": {
+      "source": "S167",
+      "specialFeatures": "品鉴示例取 2021 年寇兰山赤霞珠，辨认巧克力与薄荷的组合"
+    },
+    "review": {
+      "reason": "缺少采收年份与销售市场，不采用其他年份技术表的度数",
+      "source": "S167"
+    }
+  },
+  "penfolds-bin8": {
+    "name": "奔富Bin 8赤霞珠设拉子",
+    "volume_ml": 750,
+    "tasting": {
+      "source": "S168",
+      "specialFeatures": "品鉴示例取 2018 年 Bin 8。赤霞珠和设拉子混酿，桑葚香伴随细密的单宁触感"
+    },
+    "review": {
+      "reason": "缺少采收年份与销售市场，不采用其他年份技术表的度数",
+      "source": "S168"
+    }
+  },
+  "penfolds-bin28": {
+    "name": "奔富Bin 28设拉子",
+    "volume_ml": 750,
+    "tasting": {
+      "source": "S169",
+      "specialFeatures": "品鉴示例取 2023 年 Bin 28。设拉子在美国橡木桶熟成 12 个月，适合对照 Bin 128 的桶型"
+    },
+    "review": {
+      "reason": "缺少采收年份与销售市场，不采用其他年份技术表的度数",
+      "source": "S169"
+    }
+  },
+  "penfolds-bin128": {
+    "name": "奔富Bin 128库纳瓦拉设拉子",
+    "volume_ml": 750,
+    "tasting": {
+      "source": "S170",
+      "specialFeatures": "品鉴示例取 2021 年 Bin 128，以库纳瓦拉石灰岩上的红土与法国橡木桶认识产区风格"
+    },
+    "review": {
+      "reason": "缺少采收年份与销售市场，不采用其他年份技术表的度数",
+      "source": "S170"
+    }
+  },
+  "penfolds-bin389": {
+    "name": "奔富Bin 389赤霞珠设拉子",
+    "volume_ml": 750,
+    "tasting": {
+      "source": "S171",
+      "specialFeatures": "历史样本取 1990 年 Bin 389 赤霞珠设拉子，品鉴表记录李子、摩卡和紫罗兰，不代表在售年份"
+    },
+    "review": {
+      "reason": "缺少采收年份与销售市场，不采用其他年份技术表的度数",
+      "source": "S171"
+    }
+  },
+  "other-dassai-23": {
+    "name": "獭祭二割三分纯米大吟酿",
+    "volume_ml": 720,
+    "alcohol": {
+      "value": 15,
+      "market": "日本",
+      "variant": "二割三分 常规版",
+      "scope": "装瓶版",
+      "source": "S079",
+      "confidence": "high"
+    },
+    "tasting": {
+      "source": "S079",
+      "specialFeatures": "二割三分所指是山田锦精米后保留原重的 23%，请与酒精度区分"
+    }
+  },
+  "whisky-macallan-12": {
+    "name": "麦卡伦12年双雪莉桶",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Double Cask 12 常规版",
+      "scope": "装瓶版",
+      "source": "S211",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S172",
+      "tags": [
+        "太妃糖",
+        "橙皮",
+        "牛奶巧克力"
+      ],
+      "specialFeatures": "双桶 12 年适合辨认奶糖调与橙皮的反差",
+      "aroma": "香草和淡辛香",
+      "palate": "牛奶巧克力葡萄干、太妃糖与橙皮"
+    }
+  },
+  "macallan-sherry12": {
+    "name": "麦卡伦12年雪莉橡木桶",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "英国",
+      "variant": "Sherry Oak 12 常规版",
+      "scope": "装瓶版",
+      "source": "S212",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S173",
+      "tags": [
+        "姜",
+        "果干",
+        "香料"
+      ],
+      "specialFeatures": "雪莉橡木桶 12 年用果干和姜香与双桶版对照",
+      "aroma": "姜、干果和辛香料"
+    }
+  },
+  "beer-snow-superx": {
+    "name": "雪花勇闯天涯SuperX",
+    "volume_ml": 330,
+    "review": {
+      "reason": "待查 SuperX 版本及相同规格罐标"
+    }
+  },
+  "beer-goose-ipa": {
+    "name": "鹅岛IPA",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 5.9,
+      "market": "美国",
+      "variant": "Goose IPA",
+      "scope": "品牌酒款版（包装待核）",
+      "source": "S081",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S081",
+      "tags": [
+        "葡萄柚",
+        "酒花"
+      ],
+      "specialFeatures": "鹅岛 IPA 的线索是西柚气息，使用多种酒花，包括 Cascade 和 Centennial"
+    }
+  },
+  "wine-lafite-legende": {
+    "name": "拉菲传奇波尔多红",
+    "volume_ml": 750,
+    "review": {
+      "reason": "缺少采收年份与销售市场，不采用其他年份技术表的度数"
+    }
+  },
+  "beer-shancheng-light": {
+    "name": "山城清爽型啤酒",
+    "volume_ml": 330,
+    "review": {
+      "reason": "保留旧值，需复查原销售页中相同包装及标签实拍"
+    }
+  },
+  "beer-laoshan-light": {
+    "name": "崂山清爽啤酒",
+    "volume_ml": 330,
+    "review": {
+      "reason": "百科数值一致，仍需实物确认，仅作线索",
+      "source": "S174"
+    }
+  },
+  "beer-liquan-1998": {
+    "name": "漓泉1998特酿啤酒",
+    "volume_ml": 500,
+    "review": {
+      "reason": "保留旧值，需复查原销售页中相同包装及标签实拍"
+    }
+  },
+  "beer-yanjing-u8": {
+    "name": "燕京U8优爽小度特酿",
+    "volume_ml": 500,
+    "review": {
+      "reason": "保留旧版下限，不计为精确值"
+    }
+  },
+  "beer-yanjing-white": {
+    "name": "燕京原浆白啤",
+    "volume_ml": 500,
+    "review": {
+      "reason": "保留旧值，需复查原销售页中相同包装及标签实拍"
+    }
+  },
+  "beer-wusu-tianshan": {
+    "name": "乌苏天山白啤",
+    "volume_ml": 330,
+    "review": {
+      "reason": "保留旧值，需复查原销售页中相同包装及标签实拍"
+    }
+  },
+  "beer-wusu-red": {
+    "name": "乌苏大红乌苏",
+    "volume_ml": 620,
+    "review": {
+      "reason": "保留旧值，需复查原销售页中相同包装及标签实拍"
+    }
+  },
+  "beer-snow-laoxue": {
+    "name": "雪花经典老雪",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 4.7,
+      "market": "中国",
+      "variant": "经典老雪 500mL×12听",
+      "scope": "装瓶版",
+      "source": "S082",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S082",
+      "specialFeatures": "经典老雪 500 毫升听装标出 12°P 原麦汁浓度和 4.7%vol 酒精度，两个数字含义不同"
+    }
+  },
+  "beer-snow-malt": {
+    "name": "雪花麦香啤酒",
+    "volume_ml": 500,
+    "alcohol": {
+      "value": 2.9,
+      "market": "中国",
+      "variant": "麦香 500mL×24罐",
+      "scope": "装瓶版",
+      "source": "S083",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S083",
+      "specialFeatures": "麦香 500 毫升罐装的原麦汁浓度为 8°P，适合与同厂经典老雪的 12°P 比较"
+    }
+  },
+  "beer-zhujiang-97": {
+    "name": "珠江97纯生啤酒",
+    "volume_ml": 500,
+    "review": {
+      "reason": "保留旧值，需复查原销售页中相同包装及标签实拍"
+    }
+  },
+  "beer-harbin-chunshuang": {
+    "name": "哈尔滨醇爽啤酒",
+    "volume_ml": 330,
+    "alcohol": {
+      "value": 3.3,
+      "market": "中国",
+      "variant": "醇爽 330mL×24罐",
+      "scope": "装瓶版",
+      "source": "S084",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S084",
+      "specialFeatures": "醇爽 330 毫升听装标示为熟啤，9°P 指原麦汁浓度"
+    }
+  },
+  "beer-snow-jingcui": {
+    "name": "雪花晶粹啤酒",
+    "volume_ml": 330,
+    "review": {
+      "reason": "保留旧值，需复查原销售页中相同包装及标签实拍"
+    }
+  },
+  "beer-yanjing-white-can": {
+    "name": "燕京特制10度白听",
+    "volume_ml": 330,
+    "review": {
+      "reason": "保留旧值，需复查原销售页中相同包装及标签实拍"
+    }
+  },
+  "beer-yisheng-dark": {
+    "name": "益生德国风味黑啤",
+    "volume_ml": 500,
+    "review": {
+      "reason": "原商品指南未能核实，社区资料仅作线索",
+      "source": "S175"
+    }
+  },
+  "beer-jinxing-tanghulu": {
+    "name": "金星冰糖葫芦中式精酿",
+    "volume_ml": 1000,
+    "review": {
+      "reason": "保留旧值，需复查原销售页中相同包装及标签实拍"
+    }
+  },
+  "jim-beam-white": {
+    "name": "金宾白牌波本威士忌",
+    "volume_ml": 750,
+    "tasting": {
+      "source": "S176",
+      "tags": [
+        "焦糖",
+        "谷物",
+        "橡木"
+      ],
+      "specialFeatures": "白牌以焦糖和烘木的对比入门",
+      "aroma": "焦糖、香草、谷物和橡木"
+    },
+    "review": {
+      "reason": "保留旧值，待确认中国在售装瓶的规格和标示度数",
+      "source": "S176"
+    }
+  },
+  "ballantines-finest": {
+    "name": "百龄坛特醇",
+    "volume_ml": 750,
+    "alcohol": {
+      "value": 40,
+      "market": "中国",
+      "variant": "百龄坛特醇",
+      "scope": "装瓶版",
+      "source": "S085",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S177",
+      "tags": [
+        "苹果",
+        "香草"
+      ],
+      "specialFeatures": "特醇是调和苏格兰威士忌，先找苹果与香草这两条线索"
+    }
+  },
+  "bulleit-rye": {
+    "name": "布莱特95黑麦威士忌",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 45,
+      "market": "中国",
+      "variant": "布莱特95黑麦威士忌",
+      "scope": "装瓶版",
+      "source": "S086",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S086",
+      "tags": [
+        "黑麦",
+        "麦芽"
+      ],
+      "specialFeatures": "布莱特 95 的数字指配方中黑麦占 95%，另外 5% 为发芽大麦"
+    }
+  },
+  "tanqueray-london-dry": {
+    "name": "添加利伦敦干金酒",
+    "volume_ml": 750,
+    "alcohol": {
+      "value": 47.3,
+      "market": "中国",
+      "variant": "添加利伦敦干金酒",
+      "scope": "装瓶版",
+      "source": "S087",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S178",
+      "tags": [
+        "杜松",
+        "芫荽",
+        "甘草"
+      ],
+      "specialFeatures": "这款伦敦干金酒把杜松、芫荽、当归和甘草放在一起"
+    }
+  },
+  "bombay-sapphire": {
+    "name": "孟买蓝宝石金酒",
+    "volume_ml": 750,
+    "alcohol": {
+      "value": 40,
+      "market": "中国",
+      "variant": "孟买蓝宝石金酒",
+      "scope": "装瓶版",
+      "source": "S088",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S088",
+      "tags": [
+        "柠檬",
+        "茴香",
+        "甘草"
+      ],
+      "specialFeatures": "专业零售资料列出柠檬、茴香和甘草调，可以对比添加利的杜松"
+    }
+  },
+  "bacardi-superior": {
+    "name": "百加得高级白朗姆酒",
+    "volume_ml": 750,
+    "alcohol": {
+      "value": 40,
+      "market": "中国",
+      "variant": "百加得高级白朗姆酒",
+      "scope": "装瓶版",
+      "source": "S089",
+      "confidence": "medium"
+    }
+  },
+  "havana-club-3": {
+    "name": "哈瓦那俱乐部3年白朗姆酒",
+    "volume_ml": 750,
+    "alcohol": {
+      "value": 40,
+      "market": "中国",
+      "variant": "哈瓦那俱乐部3年白朗姆酒",
+      "scope": "装瓶版",
+      "source": "S090",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S179",
+      "specialFeatures": "哈瓦那 3 年的酒厂描述偏轻甜果味，可与深色长熟版对照"
+    }
+  },
+  "havana-club-7": {
+    "name": "哈瓦那俱乐部7年朗姆酒",
+    "volume_ml": 750,
+    "tasting": {
+      "source": "S180",
+      "tags": [
+        "烟草",
+        "糖蜜",
+        "可可"
+      ],
+      "specialFeatures": "哈瓦那 7 年的深色朗姆风格，可从糖蜜和干可可调认识",
+      "aroma": "烟草、热带水果和香草"
+    },
+    "review": {
+      "reason": "保留旧值，待确认中国在售装瓶的规格和标示度数",
+      "source": "S180"
+    }
+  },
+  "myers-dark": {
+    "name": "美雅士黑朗姆酒",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "中国",
+      "variant": "美雅士黑朗姆酒",
+      "scope": "装瓶版",
+      "source": "S091",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S181",
+      "tags": [
+        "糖蜜",
+        "橡木"
+      ],
+      "specialFeatures": "牙买加糖蜜原料，结合连续式和壶式蒸馏，再经橡木桶熟成"
+    }
+  },
+  "arette-blanco": {
+    "name": "阿雷特银龙舌兰酒",
+    "volume_ml": 1000,
+    "alcohol": {
+      "value": 40,
+      "market": "中国",
+      "variant": "Arette Blanco 1L",
+      "scope": "装瓶版",
+      "source": "S092",
+      "confidence": "medium"
+    }
+  },
+  "arette-reposado": {
+    "name": "阿雷特陈酿龙舌兰酒",
+    "volume_ml": 1000,
+    "alcohol": {
+      "value": 40,
+      "market": "中国",
+      "variant": "Arette Reposado 1L",
+      "scope": "装瓶版",
+      "source": "S093",
+      "confidence": "medium"
+    }
+  },
+  "grey-goose-original": {
+    "name": "灰雁原味伏特加",
+    "volume_ml": 750,
+    "alcohol": {
+      "value": 40,
+      "market": "中国",
+      "variant": "灰雁原味伏特加",
+      "scope": "装瓶版",
+      "source": "S094",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S182",
+      "specialFeatures": "灰雁以小麦和 Gensac 泉水为原料，适合用原料来比较原味伏特加"
+    }
+  },
+  "stoli-gold": {
+    "name": "斯托利金牌伏特加",
+    "volume_ml": 750,
+    "alcohol": {
+      "value": 40,
+      "market": "中国",
+      "variant": "斯托利金牌伏特加",
+      "scope": "装瓶版",
+      "source": "S095",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S095",
+      "tags": [
+        "茴香",
+        "香草"
+      ],
+      "specialFeatures": "专业零售资料给出的线索是茴香与奶油香草",
+      "aroma": "茴香",
+      "palate": "奶油香草和甜香料"
+    }
+  },
+  "breuil-calvados-fine": {
+    "name": "布勒伊酒堡卡巴度斯苹果白兰地",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "中国",
+      "variant": "Fine Calvados",
+      "scope": "装瓶版",
+      "source": "S096",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S096",
+      "specialFeatures": "Fine Calvados 从发酵苹果酒开始蒸馏，可以用它来认识苹果白兰地与葡萄干邑的原料差异"
+    }
+  },
+  "remy-martin-vsop": {
+    "name": "人头马VSOP特优干邑白兰地",
+    "volume_ml": 700,
+    "tasting": {
+      "source": "S183",
+      "tags": [
+        "杏子",
+        "烤苹果",
+        "香草"
+      ],
+      "specialFeatures": "VSOP 的辨识线索是烤苹果与杏子，伴有香草和烘烤橡木"
+    },
+    "review": {
+      "reason": "保留旧值，待确认中国在售装瓶的规格和标示度数",
+      "source": "S183"
+    }
+  },
+  "cointreau-original": {
+    "name": "君度橙味利口酒",
+    "volume_ml": 700,
+    "alcohol": {
+      "value": 40,
+      "market": "中国",
+      "variant": "君度橙味利口酒",
+      "scope": "装瓶版",
+      "source": "S097",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S184",
+      "tags": [
+        "甜橙皮",
+        "苦橙皮"
+      ],
+      "specialFeatures": "君度用甜橙皮和苦橙皮一起表现橙香，适合比较两种果皮香气"
+    }
+  },
+  "campari-bitter": {
+    "name": "金巴利苦味利口酒",
+    "volume_ml": 750,
+    "alcohol": {
+      "value": 25,
+      "market": "中国",
+      "variant": "金巴利苦味利口酒",
+      "scope": "装瓶版",
+      "source": "S098",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S098",
+      "tags": [
+        "苦味"
+      ],
+      "specialFeatures": "这款红色利口酒带苦味，可与苏打水搭配比较稀释前后的苦感"
+    }
+  },
+  "kahlua-original": {
+    "name": "甘露咖啡利口酒",
+    "volume_ml": 750,
+    "tasting": {
+      "source": "S185",
+      "tags": [
+        "阿拉比卡咖啡",
+        "朗姆酒"
+      ],
+      "specialFeatures": "甘露用阿拉比卡咖啡豆和朗姆酒，咖啡来自实际原料"
+    },
+    "review": {
+      "reason": "另见英国市场其他度数，保留旧值并等待中国在售版本瓶标",
+      "source": "S186"
+    }
+  },
+  "martini-extra-dry": {
+    "name": "马天尼特干味美思",
+    "volume_ml": 1000,
+    "alcohol": {
+      "value": 18,
+      "market": "中国",
+      "variant": "马天尼特干味美思",
+      "scope": "装瓶版",
+      "source": "S099",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S187",
+      "tags": [
+        "草本"
+      ],
+      "specialFeatures": "Extra Dry 走干型味美思路线，可比较其苦调和花朵气息"
+    }
+  },
+  "martini-rosso": {
+    "name": "马天尼甜红味美思",
+    "volume_ml": 1000,
+    "alcohol": {
+      "value": 15,
+      "market": "中国",
+      "variant": "马天尼甜红味美思",
+      "scope": "装瓶版",
+      "source": "S100",
+      "confidence": "medium"
+    },
+    "tasting": {
+      "source": "S187",
+      "tags": [
+        "草本",
+        "苦甜"
+      ],
+      "specialFeatures": "Rosso 的草本调带有甜苦对比，适合和 Extra Dry 比较甜感",
+      "sweetness": "偏甜"
+    }
+  }
+}
